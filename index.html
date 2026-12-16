@@ -36,7 +36,7 @@ main{padding:26px 0 40px}
 @media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
 h2{font-size:clamp(26px,3.6vw,36px);line-height:1.05;margin:0 0 10px}
-h3{font-size:20px;margin:0 0 12px}
+h3,h2.sm{font-size:20px;line-height:1.3;margin:0 0 12px}
 .lead{color:var(--muted);margin:0 0 16px}
 .rules{list-style:none;padding:0;margin:0;display:grid;gap:12px}
 .rules li{padding-left:14px;border-left:3px solid var(--line)}
@@ -90,7 +90,7 @@ footer{color:var(--muted);font-size:14px;padding:0 0 30px}
 .bubble .f{font-size:17px}
 .bubble .q{margin:0 0 12px}
 .bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin:14px 0}
-.bar i{display:block;height:100%;width:0;background:var(--blue);transition:width .3s}
+.bar i{display:block;height:100%;width:100%;background:var(--blue);transform:scaleX(0);transform-origin:left;transition:transform .3s}
 .link{background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;font:inherit;font-size:14px;min-height:44px;padding:0}
 .head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
 .exam{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-top:16px;padding-top:16px;border-top:1px dashed var(--line)}
@@ -158,7 +158,7 @@ footer{color:var(--muted);font-size:14px;padding:0 0 30px}
   <section class="card" id="example"></section>
   <section class="card" id="trainer">
    <div id="tmain">
-    <div class="meta"><h3 style="margin:0" id="ttitle">Тренажёр</h3><span id="score"></span></div>
+    <div class="meta"><h2 class="sm" style="margin:0" id="ttitle">Тренажёр</h2><span id="score"></span></div>
     <p class="q" id="tq"></p>
     <div class="opts" id="opts" hidden></div>
     <form class="row" id="tf">
@@ -183,7 +183,7 @@ footer{color:var(--muted);font-size:14px;padding:0 0 30px}
   </section>
 </div>
 <section class="card chat" id="chat" hidden>
-  <h3>Спросить Светлану</h3>
+  <h2 class="sm">Спросить Светлану</h2>
   <p class="lead" id="chatnote">Подключаю репетитора…</p>
   <div id="chatbox" hidden>
     <div class="log" id="log" aria-live="polite"></div>
@@ -972,7 +972,7 @@ function renderTopic(){
   if(typeof cur.fig==='function')f.innerHTML=cur.fig();
   else DEMOS[cur.fig](f);
   const ex=cur.ex;let n=1;
-  $('example').innerHTML=`<h3>Разбор задачи</h3><p class="q">${ex.q}</p><ol class="steps" id="exs"></ol><div class="row" style="margin-top:14px"><button class="btn main" type="button" id="exn">Следующий шаг</button><button class="btn" type="button" id="exa">Показать всё</button></div>`;
+  $('example').innerHTML=`<h2 class="sm">Разбор задачи</h2><p class="q">${ex.q}</p><ol class="steps" id="exs"></ol><div class="row" style="margin-top:14px"><button class="btn main" type="button" id="exn">Следующий шаг</button><button class="btn" type="button" id="exa">Показать всё</button></div>`;
   const show=()=>{$('exs').innerHTML=ex.s.slice(0,n).map(s=>`<li>${s}</li>`).join('');$('exn').disabled=n>=ex.s.length};
   $('exn').onclick=()=>{n++;show()};$('exa').onclick=()=>{n=ex.s.length;show()};
   show();
@@ -1086,7 +1086,7 @@ function drawStep(){
   if(altCtl){altCtl.abort();altCtl=null}
   const st=LS[li];
   $('lstep').textContent=`учитель · шаг ${li+1} из ${LS.length}`;
-  $('lbar').style.width=((li+1)/LS.length*100)+'%';
+  $('lbar').style.transform=`scaleX(${(li+1)/LS.length})`;
   $('lb').innerHTML=st.t+(st.f?`<br><span class="f">${st.f}</span>`:'')+(st.tab?tab:'');
   $('lextra').innerHTML='';
   $('lprev').disabled=li===0;
@@ -1163,7 +1163,7 @@ function finish(){
   const weak=[...new Set(res.filter(r=>!r.ok).map(r=>r.t.topic))];
   const say={5:'Отлично! Материал освоен.',4:'Хорошо. Разбери ошибки ниже и попробуй ещё раз на пятёрку.',3:'Есть пробелы. Посмотри решения ошибок и потренируйся по этим темам.',2:'Стоит вернуться к теории и разборам, а потом пройти контрольную снова.'}[g];
   const box=$('tres');box.style.setProperty('--g',col);
-  box.innerHTML=`<div class="meta"><h3 style="margin:0">Контрольная: ${exam.subj.name.toLowerCase()}</h3><span>${new Date().toLocaleDateString('ru-RU')}</span></div>
+  box.innerHTML=`<div class="meta"><h2 class="sm" style="margin:0">Контрольная: ${exam.subj.name.toLowerCase()}</h2><span>${new Date().toLocaleDateString('ru-RU')}</span></div>
   <div class="grade"><b>${g}</b><span>${n} из 10 верно</span></div><p style="margin:0">${say}</p>
   ${weak.length?`<p class="note">Повторить темы:</p><div class="row">${weak.map(tp=>`<button class="btn" type="button" data-go="${tp.id}">${tp.name}</button>`).join('')}</div>`:''}
   <ol class="review">${res.map((r,i)=>`<li style="--g:${r.ok?'var(--ok)':'var(--acc)'}"><span class="tag">${i+1}. ${r.ok?'верно':'ошибка'}</span>${esc(r.t.q)}<small>Твой ответ: ${esc(r.given)}${r.ok?'':' · правильный: '+esc(ansText(r.t))}</small>${r.ok?'':`<details><summary>Как решать</summary><ol class="steps">${r.t.s.map(x=>`<li>${x}</li>`).join('')}</ol></details>`}</li>`).join('')}</ol>
