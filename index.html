@@ -1,0 +1,1323 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Репетитор, 8 класс</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#2347c9">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Репетитор">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<meta name="claude:search" content="Интерактивный репетитор для 8 класса по геометрии, алгебре и русскому языку: темы школьной программы с теорией, чертежами и пошаговыми разборами. Учитель сначала объясняет тему по шагам, затем ученик решает бесконечные задания с проверкой ответа, подсказками и решением, пишет контрольную из 10 заданий с оценкой, а также спрашивает ИИ-репетитора или присылает фото задачи. Выглядит как тетрадь в клетку с синими чернилами.">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#12141a);--grid:light-dark(#e7eef9,#1b2030);--ink:light-dark(#1b2233,#e9edf5);--muted:light-dark(#5b6478,#9aa3b8);
+--blue:light-dark(#2347c9,#8aa4ff);--band:light-dark(#2347c9,#1a2c80);--acc:light-dark(#e04a22,#ff7d55);--mark:light-dark(#fff0a0,#4a4220);
+--card:light-dark(#ffffff,#181c26);--line:light-dark(#d3dbea,#2b3246);--ok:light-dark(#1d8a4a,#5fd28f);--soft:light-dark(#eef2fd,#1f2640)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,system-ui,'Segoe UI',Roboto,sans-serif;overflow-x:clip;
+background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
+.scroll{overflow-x:auto}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header{background:var(--band);color:#fff;padding:26px 0 0}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.05;margin:0 0 8px;font-weight:800}
+header p{margin:0 0 18px;max-width:62ch;opacity:.9}
+nav{display:flex;gap:8px;padding-bottom:16px;scrollbar-width:thin}
+nav button{flex:none;border:0;border-radius:22px;padding:10px 16px;min-height:44px;background:#ffffff26;color:#fff;font:600 15px -apple-system,system-ui,Roboto,sans-serif;cursor:pointer}
+nav button small{opacity:.75;font-weight:400;margin-left:6px}
+nav button[aria-current=true]{background:#fff;color:#2347c9}
+button:focus-visible,input:focus-visible,textarea:focus-visible,label.file:focus-within{outline:3px solid var(--acc);outline-offset:2px}
+main{padding:26px 0 40px}
+.grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:22px;margin-bottom:22px}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+h2{font-size:clamp(26px,3.6vw,36px);line-height:1.05;margin:0 0 10px}
+h3{font-size:20px;margin:0 0 12px}
+.lead{color:var(--muted);margin:0 0 16px}
+.rules{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.rules li{padding-left:14px;border-left:3px solid var(--line)}
+.rules b{display:block}
+.f{display:inline-block;background:var(--mark);padding:1px 8px;border-radius:6px;font-weight:600;margin-top:3px}
+.fig{display:flex;flex-direction:column;gap:12px}
+.fig svg{width:100%;height:auto;max-height:420px;color:var(--ink);touch-action:none}
+.fig svg text{font:600 14px -apple-system,system-ui,Roboto,sans-serif;fill:var(--ink)}
+.cap{color:var(--muted);font-size:14px;margin:0}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center}
+.ctl label{display:flex;align-items:center;gap:10px;font-weight:600}
+input[type=range]{width:160px;accent-color:var(--blue);min-height:44px}
+.calc{font-weight:600;margin:0;font-size:17px}
+.calc em{font-style:normal;color:var(--acc)}
+.steps{margin:0;padding-left:22px;display:grid;gap:8px}
+.q{font-size:17px;font-weight:600;margin:0 0 14px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{border:0;border-radius:10px;min-height:44px;padding:10px 16px;font:600 15px -apple-system,system-ui,Roboto,sans-serif;cursor:pointer;background:var(--soft);color:var(--blue)}
+.btn.main{background:var(--blue);color:#fff}
+:root:not([data-theme=light]) .btn.main{color:light-dark(#fff,#0d1330)}
+.btn:disabled{opacity:.5;cursor:default}
+input[type=text],textarea{font:16px -apple-system,system-ui,Roboto,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px}
+#ans{width:150px}
+.fb{margin:12px 0 0;font-weight:600;min-height:1.5em}
+.fb.ok{color:var(--ok)}.fb.no{color:var(--acc)}
+.hints{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.hints li{background:var(--soft);border-radius:10px;padding:8px 12px}
+.meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:14px;margin-bottom:12px}
+.chk{display:flex;gap:8px;align-items:center;color:var(--muted);font-size:14px;min-height:44px}
+.chat .log{display:grid;gap:10px;margin:0 0 14px;max-height:460px;overflow-y:auto}
+.msg{padding:10px 14px;border-radius:12px;white-space:pre-wrap;max-width:85%}
+.msg.u{background:var(--blue);color:#fff;justify-self:end}
+:root:not([data-theme=light]) .msg.u{color:light-dark(#fff,#0d1330)}
+.msg.a{background:var(--soft);justify-self:start}
+.msg img{display:block;max-width:220px;border-radius:8px;margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.chips .btn{font-size:14px}
+#say{width:100%;min-height:80px;resize:vertical;margin-bottom:10px}
+label.file{position:relative;overflow:hidden}
+label.file input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.note{color:var(--muted);font-size:14px;margin:8px 0 0}
+table.tt{border-collapse:collapse;margin-top:6px;font-size:15px}
+.tt td,.tt th{border:1px solid var(--line);padding:4px 10px;text-align:center}
+footer{color:var(--muted);font-size:14px;padding:0 0 30px}
+[hidden]{display:none!important}
+.teacher{display:flex;gap:14px;align-items:center;margin-bottom:14px}
+.teacher svg{width:64px;height:64px;flex:none}
+.teacher b{font-size:20px}.teacher small{display:block;color:var(--muted);font-size:14px}
+.bubble{background:var(--soft);border-radius:4px 18px 18px 18px;padding:16px 18px;font-size:18px;line-height:1.55;min-height:120px}
+.bubble.alt{background:var(--mark);margin-top:12px}
+.bubble .f{font-size:17px}
+.bubble .q{margin:0 0 12px}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin:14px 0}
+.bar i{display:block;height:100%;width:0;background:var(--blue);transition:width .3s}
+.link{background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;font:inherit;font-size:14px;min-height:44px;padding:0}
+.head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.exam{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-top:16px;padding-top:16px;border-top:1px dashed var(--line)}
+.grade{display:flex;align-items:baseline;gap:14px;margin:6px 0 4px}
+.grade b{font-size:64px;line-height:1;color:var(--g)}
+.grade span{font-size:20px;font-weight:700}
+.review{list-style:none;padding:0;margin:16px 0;display:grid;gap:10px}
+.review li{border-left:4px solid var(--g);padding:6px 0 6px 12px}
+.review .tag{font-weight:800;color:var(--g);margin-right:6px}
+.review small{display:block;color:var(--muted);font-size:14px}
+.review details{margin-top:4px;font-size:15px}.review summary{cursor:pointer;color:var(--blue);font-weight:600;min-height:32px}
+
+.subj{display:flex;gap:4px;margin:0 0 12px;border-bottom:1px solid #ffffff40}
+.subj button{flex:none;border:0;background:none;color:#fff;opacity:.7;font:800 clamp(16px,2.4vw,20px) -apple-system,system-ui,Roboto,sans-serif;padding:10px 14px;min-height:44px;cursor:pointer;border-bottom:4px solid transparent;margin-bottom:-1px}
+.subj button[aria-current=true]{opacity:1;border-bottom-color:#fff}
+.opts{display:grid;gap:8px;margin-bottom:4px}
+.opts .btn{text-align:left;font-weight:600}
+.opts .btn.right{background:var(--ok);color:#fff}.opts .btn.wrong{background:var(--acc);color:#fff}
+.sent{font-size:clamp(21px,3.2vw,29px);line-height:2.3;font-weight:600;padding:18px 4px}
+.sent .p,.sent .s,.sent .o,.sent .d,.sent .b{text-underline-offset:7px;text-decoration-thickness:2px}
+.sent .p{text-decoration-line:underline}.sent .s{text-decoration:underline double}
+.sent .o{text-decoration:underline wavy}.sent .d{text-decoration:underline dashed}.sent .b{text-decoration:underline dotted;text-decoration-thickness:3px}
+.sent .m{color:var(--acc);font-weight:800}.sent .g{background:var(--mark);border-radius:6px;padding:0 4px}
+.board{font-size:clamp(17px,3.4vw,32px);font-weight:800;display:grid;gap:26px;padding:24px 4px;line-height:1.3}
+.board mark{background:var(--mark);color:inherit;border-radius:6px;padding:0 4px}
+.board s{text-decoration-color:var(--acc);text-decoration-thickness:3px}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-size:.8em;margin:0 4px;line-height:1.25}
+.fr>span:first-child{border-bottom:2.5px solid;padding:0 6px}
+@media(prefers-reduced-motion:no-preference){.fb.ok{animation:pop .3s}@keyframes pop{from{transform:scale(.96)}}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>Репетитор, 8 класс</h1>
+<p>Геометрия, алгебра и русский язык. Учитель Светлана сначала объяснит тему, потом разберёт пример по шагам и потренирует на заданиях. Если застрял, возьми подсказку или посмотри решение по шагам.</p>
+<div class="subj scroll" id="subj" aria-label="Предметы"></div>
+<nav id="topics" class="scroll" aria-label="Темы"></nav>
+</div></header>
+
+<main class="wrap">
+<div class="grid">
+  <section class="card lesson" id="lesson" hidden>
+    <div class="teacher">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="var(--soft)"/><path d="M14 40c-2-20 8-30 18-30s20 10 18 30c-3-2-4-8-4-14-6 2-18 2-28-2 0 8-1 13-4 16z" fill="#5a3a2a"/><ellipse cx="32" cy="31" rx="12" ry="14" fill="#f4c9a8"/><circle cx="27" cy="30" r="4" fill="none" stroke="#1b2233" stroke-width="1.6"/><circle cx="37" cy="30" r="4" fill="none" stroke="#1b2233" stroke-width="1.6"/><path d="M31 30h2M27.5 38q4.5 3 9 0" stroke="#1b2233" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M14 64c2-12 9-16 18-16s16 4 18 16z" fill="var(--blue)"/></svg>
+      <div><b>Светлана</b><small id="lstep"></small></div>
+    </div>
+    <div class="bubble" id="lb" aria-live="polite"></div>
+    <div id="lextra"></div>
+    <div class="bar"><i id="lbar"></i></div>
+    <div class="row">
+      <button class="btn" type="button" id="lprev">Назад</button>
+      <button class="btn main" type="button" id="lnext">Понятно, дальше</button>
+      <button class="btn" type="button" id="lalt" hidden>Не понял, объясни по-другому</button>
+      <button class="btn" type="button" id="lsay" hidden>Слушать</button>
+    </div>
+    <div class="row">
+      <label class="chk" id="lvoice" hidden><input type="checkbox" id="lauto"> Светлана говорит вслух</label>
+      <button class="link" type="button" id="lskip">Пропустить урок</button>
+    </div>
+  </section>
+  <section class="card" id="theory"></section>
+  <section class="card fig" id="figure"></section>
+</div>
+<div class="grid" id="work">
+  <section class="card" id="example"></section>
+  <section class="card" id="trainer">
+   <div id="tmain">
+    <div class="meta"><h3 style="margin:0" id="ttitle">Тренажёр</h3><span id="score"></span></div>
+    <p class="q" id="tq"></p>
+    <div class="opts" id="opts" hidden></div>
+    <form class="row" id="tf">
+      <input type="text" id="ans" inputmode="decimal" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Ответ" placeholder="Ответ">
+      <span id="unit"></span>
+      <button class="btn main" type="submit" id="bcheck">Проверить</button>
+    </form>
+    <p class="fb" id="fb" aria-live="polite"></p>
+    <div class="row" id="tools">
+      <button class="btn" id="bh" type="button">Подсказка</button>
+      <button class="btn" id="bs" type="button">Показать решение</button>
+      <button class="btn" id="bn" type="button">Новая задача</button>
+    </div>
+    <div class="row"><button class="btn main" id="bx" type="button" hidden>Следующее задание</button><button class="btn" id="bstop" type="button" hidden>Прервать контрольную</button></div>
+    <label class="chk" id="mixl"><input type="checkbox" id="mix"> задачи из всех тем вперемешку</label>
+    <ul class="hints" id="th"></ul>
+    <ol class="steps" id="ts" hidden style="margin-top:12px"></ol>
+    <p class="note" id="fnote">Дробь можно вводить как 3/5 или 0,6, минус — обычным дефисом.</p>
+    <div class="exam" id="ebox"><button class="btn" id="be" type="button">Контрольная: 10 заданий</button><span class="note" id="ebest" style="margin:0"></span></div>
+   </div>
+   <div id="tres" hidden></div>
+  </section>
+</div>
+<section class="card chat" id="chat" hidden>
+  <h3>Спросить Светлану</h3>
+  <p class="lead" id="chatnote">Подключаю репетитора…</p>
+  <div id="chatbox" hidden>
+    <div class="log" id="log" aria-live="polite"></div>
+    <div class="chips">
+      <button class="btn" type="button" data-p="Объясни эту тему проще, как другу, с примером из жизни.">Объясни тему проще</button>
+      <button class="btn" type="button" data-p="Я не понимаю, как решать задачу из тренажёра. Помоги наводящими вопросами, не говори ответ сразу.">Помоги с задачей тренажёра</button>
+      <button class="btn" type="button" data-p="Придумай мне одну задачу посложнее по этой теме. Ответ не пиши, я решу сам.">Задача посложнее</button>
+      <button class="btn" type="button" data-f="Проверь моё решение: ">Проверь моё решение</button>
+    </div>
+    <form id="cf">
+      <textarea id="say" placeholder="Спроси что угодно или перепиши задачу из учебника"></textarea>
+      <div class="row">
+        <button class="btn main" type="submit" id="send">Отправить</button>
+        <label class="btn file" id="photo" hidden>Фото задачи<input type="file" accept="image/*" id="img"></label>
+        <span id="imgname" class="note" style="margin:0"></span>
+      </div>
+    </form>
+  </div>
+</section>
+</main>
+<footer class="wrap">Задачи каждый раз собираются с новыми числами, тренироваться можно сколько угодно. Темы по учебникам 8 класса: геометрия — Атанасян, алгебра — Макарычев, русский — Бархударов, Крючков, Максимов и др. (Просвещение).</footer>
+
+<script>
+{
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const fmt=x=>String(Math.round(x*100)/100).replace('.',',');
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+const frac=(p,q)=>{const g=gcd(p,q);return (p/g)+'/'+(q/g)};
+const tri=()=>{const t=pick([[3,4,5],[5,12,13],[8,15,17],[7,24,25]]);const k=t[2]>13?1:pick([1,2,3]);return t.map(v=>v*k)};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const L='stroke="currentColor" stroke-width="2.5" fill="none" stroke-linejoin="round"';
+const D='stroke="currentColor" stroke-width="1.8" fill="none" stroke-dasharray="6 5"';
+const A='stroke="var(--acc)" stroke-width="3.5" fill="none"';
+const t=(x,y,s,a='')=>`<text x="${x}" y="${y}" ${a}>${s}</text>`;
+
+const GEO=[
+{id:'chetyrehugolniki',name:'Четырёхугольники',lead:'Многоугольники, параллелограмм, прямоугольник, ромб, квадрат и трапеция: что у них общего и чем они отличаются.',
+rules:[
+{b:'Сумма углов многоугольника',p:'У выпуклого n-угольника сумма углов зависит только от числа сторон. У любого четырёхугольника она 360°.',f:'(n − 2) · 180°'},
+{b:'Параллелограмм',p:'Противоположные стороны параллельны. Отсюда: противоположные стороны и углы равны, диагонали точкой пересечения делятся пополам.',f:'∠A + ∠B = 180°'},
+{b:'Признаки параллелограмма',p:'Достаточно одного: две стороны равны и параллельны; противоположные стороны попарно равны; диагонали делятся пополам.'},
+{b:'Прямоугольник, ромб, квадрат',p:'У прямоугольника диагонали равны. У ромба диагонали перпендикулярны и делят углы пополам. Квадрат обладает всеми этими свойствами.'},
+{b:'Трапеция',p:'Ровно две стороны параллельны, это основания. В равнобедренной трапеции углы при основании равны и диагонали равны.'}],
+fig:()=>`<svg viewBox="0 0 340 210"><path d="M40 175 L105 40 L300 40 L235 175 Z" ${L}/><path d="M40 175 L300 40 M105 40 L235 175" ${D}/><circle cx="170" cy="107.5" r="4" fill="var(--acc)"/>${t(22,195,'A')}${t(92,30,'B')}${t(302,30,'C')}${t(238,195,'D')}${t(178,128,'O')}<path d="M62 175 A22 22 0 0 0 50 155" ${A}/><path d="M278 40 A22 22 0 0 0 290 60" ${A}/></svg><p class="cap">AO = OC и BO = OD, противоположные углы A и C равны.</p>`,
+ex:{q:'В параллелограмме ABCD угол A равен 65°. Найдите остальные углы.',s:['Противоположные углы параллелограмма равны, значит ∠C = ∠A = 65°.','Углы A и B прилежат к одной стороне, их сумма 180°: ∠B = 180° − 65° = 115°.','∠D = ∠B = 115°. Проверка: 65 + 115 + 65 + 115 = 360°.']},
+gen:[
+()=>{const n=ri(5,12);return{q:`Найдите сумму углов выпуклого ${n}-угольника.`,a:(n-2)*180,u:'°',h:['Сумма углов выпуклого n-угольника равна (n − 2)·180°.',`Подставь n = ${n}.`],s:['Формула: (n − 2)·180°.',`(${n} − 2)·180° = ${n-2}·180° = ${(n-2)*180}°.`]}},
+()=>{const x=ri(35,85);return{q:`В параллелограмме ABCD угол A равен ${x}°. Найдите угол B.`,a:180-x,u:'°',h:['Углы A и B прилежат к одной стороне AB.','Сумма углов, прилежащих к одной стороне параллелограмма, равна 180°.'],s:['AD ∥ BC, AB — секущая, углы A и B односторонние, их сумма 180°.',`∠B = 180° − ${x}° = ${180-x}°.`]}},
+()=>{const b=ri(3,15),d=ri(1,6),a=b+d,P=2*(a+b);return{q:`Периметр параллелограмма ${P} см, одна сторона на ${d} см больше другой. Найдите большую сторону.`,a,u:'см',h:['Противоположные стороны равны, поэтому P = 2(a + b), и a + b = P : 2.',`Обозначь меньшую сторону x, тогда большая x + ${d}.`],s:[`a + b = ${P} : 2 = ${P/2}.`,`x + (x + ${d}) = ${P/2}, 2x = ${P/2-d}, x = ${b}.`,`Большая сторона: ${b} + ${d} = ${a} см.`]}},
+()=>{const x=ri(15,40);return{q:`Диагональ AC ромба ABCD образует со стороной AB угол ${x}°. Найдите угол ABC.`,a:180-2*x,u:'°',h:['Диагонали ромба делят его углы пополам.',`Значит ∠BAD = 2·${x}°. Соседние углы в сумме дают 180°.`],s:[`∠BAD = 2·${x}° = ${2*x}°, потому что AC — биссектриса угла A.`,`∠ABC = 180° − ${2*x}° = ${180-2*x}°.`]}}]},
+
+{id:'ploshchadi',name:'Площади',lead:'Площадь любой фигуры этой темы сводится к двум вещам: основанию и высоте, проведённой к нему.',
+rules:[
+{b:'Прямоугольник',p:'Произведение соседних сторон.',f:'S = a · b'},
+{b:'Параллелограмм',p:'Сторона, умноженная на высоту, проведённую к этой стороне.',f:'S = a · h'},
+{b:'Треугольник',p:'Половина параллелограмма. В прямоугольном треугольнике высотой служит катет, поэтому S = ½ab.',f:'S = ½ · a · h'},
+{b:'Ромб',p:'Половина произведения диагоналей (работает для любого четырёхугольника с перпендикулярными диагоналями).',f:'S = ½ · d₁ · d₂'},
+{b:'Трапеция',p:'Полусумма оснований на высоту.',f:'S = (a + b) / 2 · h'}],
+fig:()=>`<svg viewBox="0 0 340 210"><path d="M30 175 L95 40 L305 40 L240 175 Z" fill="var(--mark)" ${L.replace('fill="none"','')}/><path d="M95 40 L95 175" ${D}/><path d="M95 160 h15 v15" stroke="currentColor" stroke-width="1.5" fill="none"/>${t(102,115,'h')}${t(130,198,'a')}${t(18,195,'A')}${t(84,30,'B')}${t(306,30,'C')}${t(244,195,'D')}<path d="M95 40 L30 175 L95 175 Z" fill="var(--acc)" fill-opacity=".18"/></svg><p class="cap">Отрежь треугольник слева и приставь справа: получится прямоугольник a × h. Отсюда S = a·h.</p>`,
+ex:{q:'Основания трапеции 6 см и 10 см, высота 5 см. Найдите площадь.',s:['Площадь трапеции: S = (a + b)/2 · h.','Полусумма оснований: (6 + 10)/2 = 8 см.','S = 8 · 5 = 40 см².']},
+gen:[
+()=>{const a=ri(4,15),h=ri(3,12);return{q:`Сторона параллелограмма ${a} см, высота, проведённая к ней, ${h} см. Найдите площадь.`,a:a*h,u:'см²',h:['S параллелограмма = сторона × высота к этой стороне.'],s:[`S = ${a} · ${h} = ${a*h} см².`]}},
+()=>{const a=2*ri(2,9),h=ri(3,12);return{q:`Сторона треугольника ${a} см, высота, проведённая к ней, ${h} см. Найдите площадь.`,a:a*h/2,u:'см²',h:['Треугольник — это половина параллелограмма с той же стороной и высотой.','S = ½ · a · h.'],s:[`S = ½ · ${a} · ${h} = ${a*h/2} см².`]}},
+()=>{const a=ri(3,10),b=a+2*ri(1,5),h=ri(2,10);return{q:`Основания трапеции ${a} см и ${b} см, высота ${h} см. Найдите площадь.`,a:(a+b)/2*h,u:'см²',h:['S = (a + b)/2 · h.','Сначала найди полусумму оснований.'],s:[`(${a} + ${b})/2 = ${(a+b)/2}.`,`S = ${(a+b)/2} · ${h} = ${(a+b)/2*h} см².`]}},
+()=>{const d=2*ri(3,9),e=ri(4,14);return{q:`Диагонали ромба ${d} см и ${e} см. Найдите его площадь.`,a:d*e/2,u:'см²',h:['Диагонали ромба перпендикулярны.','S = ½ · d₁ · d₂.'],s:[`S = ½ · ${d} · ${e} = ${d*e/2} см².`]}},
+()=>{const a=2*ri(2,7),h=ri(3,10),S=a*h/2;return{q:`Площадь треугольника ${S} см², одна из его сторон ${a} см. Найдите высоту, проведённую к этой стороне.`,a:h,u:'см',h:['Начни с формулы S = ½ · a · h и вырази из неё h.','h = 2S / a.'],s:[`S = ½·a·h, значит h = 2S/a.`,`h = 2·${S} / ${a} = ${2*S}/${a} = ${h} см.`]}}]},
+
+{id:'pifagor',name:'Теорема Пифагора',lead:'Связь между сторонами прямоугольного треугольника. Самая «рабочая» теорема курса: без неё не решить половину задач 8–9 класса.',
+rules:[
+{b:'Теорема Пифагора',p:'В прямоугольном треугольнике квадрат гипотенузы равен сумме квадратов катетов.',f:'c² = a² + b²'},
+{b:'Как найти катет',p:'Из квадрата гипотенузы вычти квадрат известного катета и извлеки корень.',f:'a = √(c² − b²)'},
+{b:'Обратная теорема',p:'Если c² = a² + b², то треугольник прямоугольный. Так проверяют, есть ли прямой угол.'},
+{b:'Полезные тройки',p:'Запомни их, они встречаются постоянно: 3, 4, 5 (и 6, 8, 10), 5, 12, 13, 8, 15, 17, 7, 24, 25.'}],
+fig:'pyth',
+ex:{q:'Катеты прямоугольного треугольника 6 см и 8 см. Найдите гипотенузу.',s:['По теореме Пифагора c² = a² + b².','c² = 6² + 8² = 36 + 64 = 100.','c = √100 = 10 см.']},
+gen:[
+()=>{const[a,b,c]=tri();return{q:`Катеты прямоугольного треугольника ${a} и ${b}. Найдите гипотенузу.`,a:c,u:'',h:['c² = a² + b².',`Посчитай ${a}² + ${b}².`],s:[`c² = ${a}² + ${b}² = ${a*a} + ${b*b} = ${c*c}.`,`c = √${c*c} = ${c}.`]}},
+()=>{const[a,b,c]=tri();return{q:`Гипотенуза прямоугольного треугольника ${c}, один из катетов ${a}. Найдите другой катет.`,a:b,u:'',h:['Катет² = гипотенуза² − другой катет².',`Посчитай ${c}² − ${a}².`],s:[`b² = ${c}² − ${a}² = ${c*c} − ${a*a} = ${b*b}.`,`b = √${b*b} = ${b}.`]}},
+()=>{const[a,b,c]=tri();return{q:`Стороны прямоугольника ${a} см и ${b} см. Найдите его диагональ.`,a:c,u:'см',h:['Диагональ делит прямоугольник на два прямоугольных треугольника.','Стороны прямоугольника — катеты, диагональ — гипотенуза.'],s:['Диагональ — гипотенуза треугольника с катетами-сторонами.',`d² = ${a*a} + ${b*b} = ${c*c}, d = ${c} см.`]}},
+()=>{const[a,b,c]=tri();return{q:`Диагонали ромба ${2*a} см и ${2*b} см. Найдите сторону ромба.`,a:c,u:'см',h:['Диагонали ромба перпендикулярны и делятся точкой пересечения пополам.',`Получаются прямоугольные треугольники с катетами ${a} и ${b}.`],s:[`Половины диагоналей: ${a} и ${b}, угол между ними 90°.`,`Сторона² = ${a*a} + ${b*b} = ${c*c}, сторона = ${c} см.`]}},
+()=>{const[a,b,c]=tri();return{q:`В равнобедренном треугольнике основание ${2*a} см, боковая сторона ${c} см. Найдите высоту, проведённую к основанию.`,a:b,u:'см',h:['Высота к основанию равнобедренного треугольника является и медианой.',`Она делит основание пополам: получается треугольник с гипотенузой ${c} и катетом ${a}.`],s:[`Половина основания: ${a} см.`,`h² = ${c}² − ${a}² = ${c*c} − ${a*a} = ${b*b}, h = ${b} см.`]}}]},
+
+{id:'podobie',name:'Подобные треугольники',lead:'Подобные треугольники — одна и та же форма в разном масштабе. Масштаб называется коэффициентом подобия k.',
+rules:[
+{b:'Определение',p:'Углы соответственно равны, а сходственные стороны пропорциональны.',f:'A₁B₁ / AB = k'},
+{b:'Признак I: по двум углам',p:'Если два угла одного треугольника равны двум углам другого, треугольники подобны. Самый частый признак в задачах.'},
+{b:'Признаки II и III',p:'II: две стороны пропорциональны и углы между ними равны. III: три стороны пропорциональны.'},
+{b:'Периметры и площади',p:'Периметры относятся как k, а площади как k²: увеличь стороны в 2 раза, и площадь вырастет в 4 раза.',f:'S₁ / S = k²'},
+{b:'Прямая, параллельная стороне',p:'Она отсекает треугольник, подобный данному. Это главный способ найти подобие в задаче.'}],
+fig:'sim',
+ex:{q:'Треугольники ABC и A₁B₁C₁ подобны, AB = 4, A₁B₁ = 12, площадь ABC равна 5. Найдите площадь A₁B₁C₁.',s:['Коэффициент подобия k = A₁B₁ / AB = 12 / 4 = 3.','Площади подобных фигур относятся как k² = 9.','S₁ = 5 · 9 = 45.']},
+gen:[
+()=>{const a=ri(2,8),b=ri(3,9),k=ri(2,4);return{q:`Треугольники ABC и A₁B₁C₁ подобны. AB = ${a}, BC = ${b}, A₁B₁ = ${a*k}. Найдите B₁C₁.`,a:b*k,u:'',h:['Найди коэффициент подобия через пару сходственных сторон AB и A₁B₁.',`k = ${a*k} / ${a}.`],s:[`k = A₁B₁ / AB = ${a*k} / ${a} = ${k}.`,`B₁C₁ = k · BC = ${k} · ${b} = ${b*k}.`]}},
+()=>{const S=ri(2,12),a=ri(2,6),k=ri(2,4);return{q:`Сходственные стороны подобных треугольников равны ${a} и ${a*k}. Площадь меньшего треугольника ${S}. Найдите площадь большего.`,a:S*k*k,u:'',h:['Сначала найди коэффициент подобия k.','Площади относятся как k², а не как k.'],s:[`k = ${a*k} / ${a} = ${k}.`,`S₂ = S₁ · k² = ${S} · ${k*k} = ${S*k*k}.`]}},
+()=>{const x=ri(2,6),y=ri(1,6),m=ri(1,4),z=(x+y)*m;return{q:`В треугольнике ABC отрезок DE параллелен AC, D лежит на AB, E на BC. BD = ${x}, DA = ${y}, AC = ${z}. Найдите DE.`,a:x*m,u:'',h:['Треугольник DBE подобен треугольнику ABC (по двум углам: угол B общий, углы при параллельных равны).',`Коэффициент: BD / BA = ${x} / ${x+y}.`],s:[`BA = ${x} + ${y} = ${x+y}.`,`ΔDBE ∼ ΔABC, k = BD/BA = ${x}/${x+y}.`,`DE = AC · k = ${z} · ${x}/${x+y} = ${x*m}.`]}},
+()=>{const P=ri(8,24),k=ri(2,5);return{q:`Периметр треугольника ${P} см. Найдите периметр подобного ему треугольника, если коэффициент подобия равен ${k}.`,a:P*k,u:'см',h:['Периметры подобных треугольников относятся как k.'],s:[`P₁ = ${P} · ${k} = ${P*k} см.`]}}]},
+
+{id:'srednyaya-liniya',name:'Средняя линия',lead:'Средняя линия соединяет середины сторон. Она всегда параллельна основанию и связана с ним простой формулой.',
+rules:[
+{b:'Средняя линия треугольника',p:'Отрезок, соединяющий середины двух сторон. Параллелен третьей стороне и равен её половине.',f:'MN = AC / 2'},
+{b:'Средняя линия трапеции',p:'Соединяет середины боковых сторон, параллельна основаниям и равна их полусумме.',f:'m = (a + b) / 2'},
+{b:'Теорема Фалеса',p:'Если на одной стороне угла отложить равные отрезки и провести через концы параллельные прямые, на другой стороне тоже получатся равные отрезки.'},
+{b:'Точка пересечения медиан',p:'Медианы треугольника пересекаются в одной точке и делятся ею в отношении 2 : 1, считая от вершины.'}],
+fig:()=>`<svg viewBox="0 0 340 210"><path d="M30 185 L160 25 L310 185 Z" ${L}/><path d="M95 105 L235 105" ${A}/><circle cx="95" cy="105" r="4" fill="var(--acc)"/><circle cx="235" cy="105" r="4" fill="var(--acc)"/>${t(14,200,'A')}${t(153,17,'B')}${t(314,200,'C')}${t(74,104,'M')}${t(242,104,'N')}${t(150,98,'MN')}${t(160,203,'AC')}<path d="M58 150 l8 -4 M206 150 l8 4 M124 70 l8 4 M266 145 l8 -4" stroke="currentColor" stroke-width="2"/></svg><p class="cap">M и N — середины AB и BC. MN ∥ AC и MN = ½ AC.</p>`,
+ex:{q:'Стороны треугольника 6, 8 и 10 см. Найдите периметр треугольника, вершины которого — середины сторон данного.',s:['Каждая сторона нового треугольника — средняя линия, она вдвое меньше параллельной стороны.','Стороны: 3, 4 и 5 см.','Периметр: 3 + 4 + 5 = 12 см, ровно половина исходного.']},
+gen:[
+()=>{const m=ri(3,15);return{q:`Сторона AC треугольника ABC равна ${2*m} см. M и N — середины сторон AB и BC. Найдите MN.`,a:m,u:'см',h:['MN соединяет середины двух сторон, это средняя линия.','Средняя линия равна половине третьей стороны.'],s:[`MN — средняя линия, MN = AC/2 = ${2*m}/2 = ${m} см.`]}},
+()=>{const s=[ri(3,9),ri(4,10),ri(5,11)].map(v=>v*2),P=s[0]+s[1]+s[2];return{q:`Стороны треугольника ${s.join(', ')} см. Найдите периметр треугольника, вершины которого — середины сторон данного.`,a:P/2,u:'см',h:['Стороны нового треугольника — средние линии.','Каждая вдвое меньше соответствующей стороны, значит и периметр вдвое меньше.'],s:[`Стороны: ${s.map(v=>v/2).join(', ')}.`,`P = ${P/2} см.`]}},
+()=>{const a=ri(3,12),b=a+2*ri(1,6);return{q:`Основания трапеции ${a} см и ${b} см. Найдите её среднюю линию.`,a:(a+b)/2,u:'см',h:['Средняя линия трапеции равна полусумме оснований.'],s:[`m = (${a} + ${b})/2 = ${a+b}/2 = ${(a+b)/2} см.`]}},
+()=>{const a=ri(3,10),b=a+ri(2,10),m=(a+b)/2;return{q:`Средняя линия трапеции ${fmt(m)} см, меньшее основание ${a} см. Найдите большее основание.`,a:b,u:'см',h:['m = (a + b)/2, значит a + b = 2m.',`Сумма оснований: 2·${fmt(m)} = ${a+b}.`],s:[`a + b = 2m = ${a+b}.`,`b = ${a+b} − ${a} = ${b} см.`]}},
+()=>{const k=ri(2,8);return{q:`Медиана AM треугольника ABC равна ${3*k} см, O — точка пересечения медиан. Найдите AO.`,a:2*k,u:'см',h:['Точка пересечения медиан делит каждую в отношении 2 : 1 от вершины.',`Медиана делится на 3 равные части по ${k} см.`],s:[`AO : OM = 2 : 1, одна часть = ${3*k}/3 = ${k}.`,`AO = 2 · ${k} = ${2*k} см.`]}}]},
+
+{id:'trigonometriya',name:'Синус, косинус, тангенс',lead:'Отношения сторон прямоугольного треугольника. Зная угол и одну сторону, найдёшь все остальные.',
+rules:[
+{b:'Синус острого угла',p:'Противолежащий катет делить на гипотенузу.',f:'sin A = BC / AB'},
+{b:'Косинус',p:'Прилежащий катет делить на гипотенузу.',f:'cos A = AC / AB'},
+{b:'Тангенс',p:'Противолежащий катет делить на прилежащий.',f:'tg A = BC / AC'},
+{b:'Основное тождество',p:'Следует из теоремы Пифагора.',f:'sin²A + cos²A = 1'},
+{b:'Катет против 30°',p:'Равен половине гипотенузы. Значения для 30°, 45°, 60°:',tab:true}],
+fig:()=>`<svg viewBox="0 0 340 210"><path d="M40 180 L300 180 L40 40 Z" ${L}/><path d="M40 165 h15 v15" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M262 180 A38 38 0 0 1 267 160" ${A}/>${t(24,198,'C')}${t(304,198,'A')}${t(26,36,'B')}${t(236,168,'∠A')}${t(118,202,'прилежащий катет AC')}<text x="0" y="0" transform="translate(30 150) rotate(-90)">противолежащий BC</text><text x="0" y="0" transform="translate(150 98) rotate(28.3)">гипотенуза AB</text></svg><p class="cap">«Противолежащий» и «прилежащий» считаются относительно угла A.</p>`,
+ex:{q:'В треугольнике ABC угол C прямой, AB = 10, sin A = 0,6. Найдите BC.',s:['sin A = BC / AB, значит BC = AB · sin A.','BC = 10 · 0,6 = 6.','Проверка Пифагором: AC = √(100 − 36) = 8, получился треугольник 6, 8, 10.']},
+gen:[
+()=>{const[a,,c]=tri();return{q:`В треугольнике ABC угол C прямой, BC = ${a}, AB = ${c}. Найдите sin A.`,a:a/c,at:frac(a,c),u:'',h:['sin A = противолежащий катет / гипотенуза.','Противолежащий углу A катет — BC.'],s:[`sin A = BC / AB = ${a}/${c} = ${frac(a,c)}.`]}},
+()=>{const[,b,c]=tri();return{q:`В треугольнике ABC угол C прямой, AC = ${b}, AB = ${c}. Найдите cos A.`,a:b/c,at:frac(b,c),u:'',h:['cos A = прилежащий катет / гипотенуза.','Прилежащий к углу A катет — AC.'],s:[`cos A = AC / AB = ${b}/${c} = ${frac(b,c)}.`]}},
+()=>{const[a,b]=tri();return{q:`В треугольнике ABC угол C прямой, BC = ${a}, AC = ${b}. Найдите tg A.`,a:a/b,at:frac(a,b),u:'',h:['tg A = противолежащий катет / прилежащий катет.'],s:[`tg A = BC / AC = ${a}/${b} = ${frac(a,b)}.`]}},
+()=>{const m=ri(3,15);return{q:`В прямоугольном треугольнике гипотенуза ${2*m} см, один из острых углов 30°. Найдите катет, лежащий против этого угла.`,a:m,u:'см',h:['Катет против угла 30° равен половине гипотенузы.','Это то же самое, что sin 30° = ½.'],s:[`Катет = ½ · ${2*m} = ${m} см.`]}},
+()=>{const k=ri(2,6),s=pick([[3,'0,6'],[4,'0,8']]);return{q:`В треугольнике ABC угол C прямой, AB = ${5*k}, sin A = ${s[1]}. Найдите BC.`,a:s[0]*k,u:'',h:['sin A = BC / AB, выражаем BC.','BC = AB · sin A.'],s:[`BC = ${5*k} · ${s[1]} = ${s[0]*k}.`]}},
+()=>{const q=pick([2,3,4,5]),p=ri(1,q+3),m=ri(1,4),b=q*m;return{q:`В треугольнике ABC угол C прямой, AC = ${b}, tg A = ${frac(p,q)}. Найдите BC.`,a:p*m,u:'',h:['tg A = BC / AC.','Значит BC = AC · tg A.'],s:[`BC = ${b} · ${frac(p,q)} = ${p*m}.`]}}]},
+
+{id:'okruzhnost',name:'Углы в окружности',lead:'Касательная, центральные и вписанные углы. Главное открытие темы: вписанный угол всегда вдвое меньше центрального.',
+rules:[
+{b:'Касательная',p:'Перпендикулярна радиусу, проведённому в точку касания. Отрезки касательных из одной точки равны.'},
+{b:'Центральный угол',p:'Вершина в центре окружности. Его градусная мера равна дуге, на которую он опирается.',f:'∠AOB = ◡AB'},
+{b:'Вписанный угол',p:'Вершина на окружности. Равен половине дуги, на которую опирается. Подвигай точку C на чертеже: угол не меняется.',f:'∠ACB = ½ ◡AB'},
+{b:'Угол, опирающийся на диаметр',p:'Всегда прямой: диаметр стягивает дугу 180°.',f:'90°'},
+{b:'Пересекающиеся хорды',p:'Произведения отрезков одной хорды и другой равны.',f:'AE · EB = CE · ED'}],
+fig:'circ',
+ex:{q:'Центральный угол AOB равен 110°. Найдите вписанный угол ACB, опирающийся на ту же дугу.',s:['Центральный угол равен дуге: ◡AB = 110°.','Вписанный угол равен половине дуги.','∠ACB = 110° / 2 = 55°.']},
+gen:[
+()=>{const x=ri(15,80);return{q:`Центральный угол AOB равен ${2*x}°. Найдите вписанный угол ACB, опирающийся на ту же дугу AB.`,a:x,u:'°',h:['Центральный угол равен дуге, на которую опирается.','Вписанный угол равен половине этой дуги.'],s:[`◡AB = ${2*x}°.`,`∠ACB = ${2*x}°/2 = ${x}°.`]}},
+()=>{const x=ri(15,85);return{q:`Вписанный угол ACB равен ${x}°. Найдите центральный угол AOB, опирающийся на ту же дугу.`,a:2*x,u:'°',h:['Вписанный угол вдвое меньше центрального на ту же дугу.'],s:[`∠AOB = 2 · ${x}° = ${2*x}°.`]}},
+()=>{const x=ri(20,70);return{q:`Треугольник ABC вписан в окружность, сторона AB — диаметр. ∠A = ${x}°. Найдите ∠B.`,a:90-x,u:'°',h:['Угол C опирается на диаметр. Чему он равен?','∠C = 90°, а сумма углов треугольника 180°.'],s:['∠C опирается на диаметр, значит ∠C = 90°.',`∠B = 180° − 90° − ${x}° = ${90-x}°.`]}},
+()=>{const a=ri(2,6),k=ri(2,4),m=ri(1,5),b=k*m;return{q:`Хорды AB и CD пересекаются в точке E. AE = ${a}, EB = ${b}, CE = ${a*k}. Найдите ED.`,a:m,u:'',h:['Для пересекающихся хорд AE · EB = CE · ED.',`${a} · ${b} = ${a*k} · ED.`],s:[`AE · EB = ${a} · ${b} = ${a*b}.`,`ED = ${a*b} / ${a*k} = ${m}.`]}},
+()=>{const[a,b,c]=tri();return{q:`Радиус окружности ${a}, расстояние от точки A до центра ${c}. Найдите длину касательной, проведённой из A к окружности.`,a:b,u:'',h:['Радиус в точку касания перпендикулярен касательной: получается прямоугольный треугольник.',`Гипотенуза — ${c} (расстояние до центра), катет — радиус ${a}.`],s:['ΔOAK прямоугольный, ∠K = 90°.',`AK² = ${c}² − ${a}² = ${c*c-a*a}, AK = ${b}.`]}},
+()=>{const x=ri(30,120);return{q:`Из точки A проведены две касательные AB и AC к окружности с центром O. ∠BAC = ${x}°. Найдите ∠BOC.`,a:180-x,u:'°',h:['Углы OBA и OCA прямые: радиус перпендикулярен касательной.','Сумма углов четырёхугольника ABOC равна 360°.'],s:['∠ABO = ∠ACO = 90°.',`∠BOC = 360° − 90° − 90° − ${x}° = ${180-x}°.`]}}]},
+
+{id:'vpisannaya-opisannaya',name:'Вписанная и описанная окружности',lead:'Четыре замечательные точки треугольника и условия, при которых окружность можно вписать или описать.',
+rules:[
+{b:'Вписанная окружность',p:'Касается всех сторон. Её центр — точка пересечения биссектрис. Площадь через полупериметр p:',f:'S = p · r'},
+{b:'Описанная окружность',p:'Проходит через все вершины. Центр — точка пересечения серединных перпендикуляров к сторонам.'},
+{b:'Прямоугольный треугольник',p:'Центр описанной окружности — середина гипотенузы.',f:'R = c / 2, r = (a + b − c) / 2'},
+{b:'Вписанный четырёхугольник',p:'Около четырёхугольника можно описать окружность, если сумма противоположных углов 180°.',f:'∠A + ∠C = 180°'},
+{b:'Описанный четырёхугольник',p:'В четырёхугольник можно вписать окружность, если суммы противоположных сторон равны.',f:'AB + CD = BC + AD'}],
+fig:()=>`<svg viewBox="-10 -10 230 222"><circle cx="100" cy="100" r="100" ${D}/><path d="M40 180 L40 20 L160 180 Z" ${L}/><circle cx="80" cy="140" r="40" ${A}/><circle cx="100" cy="100" r="3.5" fill="currentColor"/><circle cx="80" cy="140" r="3.5" fill="var(--acc)"/><path d="M40 166 h14 v14" stroke="currentColor" stroke-width="1.5" fill="none"/>${t(26,196,'C')}${t(26,16,'A')}${t(162,196,'B')}${t(106,96,'O')}${t(86,136,'I')}</svg><p class="cap">Пунктир — описанная окружность, её центр O на середине гипотенузы. Оранжевая — вписанная, центр I.</p>`,
+ex:{q:'Катеты прямоугольного треугольника 6 и 8. Найдите радиусы вписанной и описанной окружностей.',s:['Гипотенуза: √(36 + 64) = 10.','R = c/2 = 10/2 = 5.','r = (a + b − c)/2 = (6 + 8 − 10)/2 = 2.']},
+gen:[
+()=>{const[a,b,c]=tri();return{q:`Катеты прямоугольного треугольника ${a} и ${b}. Найдите радиус описанной окружности.`,a:c/2,u:'',h:['Центр описанной окружности — середина гипотенузы, R = c/2.','Сначала найди гипотенузу по Пифагору.'],s:[`c = √(${a*a} + ${b*b}) = ${c}.`,`R = ${c}/2 = ${fmt(c/2)}.`]}},
+()=>{const[a,b,c]=tri();return{q:`Стороны прямоугольного треугольника ${a}, ${b} и ${c}. Найдите радиус вписанной окружности.`,a:(a+b-c)/2,u:'',h:['Для прямоугольного треугольника r = (a + b − c)/2, где c — гипотенуза.'],s:[`r = (${a} + ${b} − ${c})/2 = ${a+b-c}/2 = ${(a+b-c)/2}.`]}},
+()=>{const x=ri(50,130);return{q:`Четырёхугольник ABCD вписан в окружность, ∠A = ${x}°. Найдите ∠C.`,a:180-x,u:'°',h:['У вписанного четырёхугольника сумма противоположных углов 180°.'],s:[`∠C = 180° − ${x}° = ${180-x}°.`]}},
+()=>{const b=ri(3,8),a=b+ri(1,6),c=b+ri(1,6);return{q:`Четырёхугольник ABCD описан около окружности. AB = ${a}, BC = ${b}, CD = ${c}. Найдите AD.`,a:a+c-b,u:'',h:['В описанном четырёхугольнике суммы противоположных сторон равны.','AB + CD = BC + AD.'],s:[`AB + CD = ${a} + ${c} = ${a+c}.`,`AD = ${a+c} − ${b} = ${a+c-b}.`]}},
+()=>{const P=2*ri(6,20),r=ri(2,6);return{q:`Периметр треугольника ${P} см, радиус вписанной окружности ${r} см. Найдите площадь треугольника.`,a:P/2*r,u:'см²',h:['S = p · r, где p — полупериметр.',`p = ${P}/2.`],s:[`p = ${P}/2 = ${P/2}.`,`S = ${P/2} · ${r} = ${P/2*r} см².`]}}]}
+];
+
+/* ---------- АЛГЕБРА ---------- */
+const S=n=>n<0?'−'+(-n):String(n);
+const P=n=>n<0?'('+S(n)+')':String(n);
+const lin=(a,b)=>(a===1?'':a===-1?'−':S(a))+'x'+(b?(b<0?' − ':' + ')+Math.abs(b):'');
+const poly=(a,b,c)=>(a===1?'':a===-1?'−':S(a))+'x²'+(b?(b<0?' − ':' + ')+(Math.abs(b)===1?'':Math.abs(b))+'x':'')+(c?(c<0?' − ':' + ')+Math.abs(c):'');
+const fr=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+const two=(lo,hi)=>{const a=ri(lo,hi);let b;do{b=ri(lo,hi)}while(b===a);return[a,b]};
+const sup=n=>String(n).replace('-','⁻').split('').map(c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[c]??c).join('');
+const range=(a,n)=>Array.from({length:n},(_,i)=>S(a+i)).join(', ');
+
+const ALG=[
+{id:'drobi',name:'Рациональные дроби',lead:'Дроби с переменными. Главный навык — разложить на множители и сократить: тогда громоздкое выражение превращается в простое.',
+rules:[
+{b:'Когда дробь не имеет смысла',p:'Когда её знаменатель равен нулю. Такие значения переменной исключают.',f:'(x + 3)/(x − 5): x ≠ 5'},
+{b:'Основное свойство дроби',p:'Числитель и знаменатель можно умножить или разделить на одно и то же ненулевое выражение. Чтобы сократить, сначала разложи на множители.'},
+{b:'Формулы сокращённого умножения',p:'Нужны почти в каждой задаче на сокращение.',f:'a² − b² = (a − b)(a + b), (a ± b)² = a² ± 2ab + b²'},
+{b:'Сложение и вычитание',p:'Приводим к общему знаменателю, складываем числители.',f:'a/c + b/c = (a + b)/c'},
+{b:'Умножение и деление',p:'Перемножаем числители и знаменатели; делить — значит умножить на перевёрнутую дробь.',f:'a/b · c/d = ac/bd, a/b : c/d = ad/bc'}],
+fig:()=>`<div class="board"><div>${fr('a² − b²','a − b')} = ${fr('<s>(a − b)</s>(a + b)','<s>a − b</s>')} = a + b</div><div>${fr('3','x')} + ${fr('5','x')} = ${fr('8','x')}, &nbsp;x ≠ 0</div></div><p class="cap">Разложили числитель по формуле разности квадратов и сократили одинаковые множители.</p>`,
+ex:{q:'Найдите значение дроби (x² − 9)/(x − 3) при x = 97.',s:['Разложим числитель: x² − 9 = (x − 3)(x + 3).','Сократим на x − 3, остаётся x + 3.','97 + 3 = 100. Возводить 97 в квадрат не понадобилось.']},
+gen:[
+()=>{const a=ri(11,60),b=ri(1,10);return{q:`Найдите значение выражения (a² − b²)/(a − b) при a = ${a}, b = ${b}.`,a:a+b,u:'',h:['Не возводи в квадрат: сначала упрости дробь.','a² − b² = (a − b)(a + b).'],s:['(a² − b²)/(a − b) = (a − b)(a + b)/(a − b) = a + b.',`${a} + ${b} = ${a+b}.`]}},
+()=>{const m=ri(2,6),x=ri(10,99);return{q:`Найдите значение выражения (x² + ${2*m}x + ${m*m})/(x + ${m}) при x = ${x}.`,a:x+m,u:'',h:['Числитель — квадрат суммы.',`x² + ${2*m}x + ${m*m} = (x + ${m})².`],s:[`x² + ${2*m}x + ${m*m} = (x + ${m})².`,`(x + ${m})²/(x + ${m}) = x + ${m}.`,`${x} + ${m} = ${x+m}.`]}},
+()=>{let q;do{q=ri(-9,9)}while(!q);const p=ri(1,9);return{q:`При каком значении x дробь (x + ${p})/(${lin(1,-q)}) не имеет смысла?`,a:q,u:'',h:['Дробь не имеет смысла, когда знаменатель равен нулю.',`Реши уравнение ${lin(1,-q)} = 0.`],s:[`${lin(1,-q)} = 0.`,`x = ${S(q)}.`]}},
+()=>{const a=ri(1,9),b=ri(1,9),s=a+b,ds=[];for(let d=2;d<=s;d++)if(s%d===0)ds.push(d);const x=pick(ds);return{q:`Найдите значение выражения ${a}/x + ${b}/x при x = ${x}.`,a:s/x,u:'',h:['Знаменатели одинаковые: сложи числители.',`${a}/x + ${b}/x = ${s}/x.`],s:[`${a}/x + ${b}/x = ${s}/x.`,`${s}/${x} = ${s/x}.`]}},
+()=>{const[x,y]=two(2,30);return{q:`Найдите значение выражения x/(x − y) − y/(x − y) при x = ${x}, y = ${y}.`,a:1,u:'',h:['Знаменатели одинаковые: вычти числители.','Что получится, если (x − y) разделить на (x − y)?'],s:['x/(x − y) − y/(x − y) = (x − y)/(x − y).','Это 1 при любых x ≠ y, подставлять числа не нужно.']}}]},
+
+{id:'korni',name:'Квадратные корни',lead:'Корень — действие, обратное возведению в квадрат. Почти все задачи решаются тремя свойствами и умением найти полный квадрат.',
+rules:[
+{b:'Арифметический квадратный корень',p:'√a — неотрицательное число, квадрат которого равен a. Из отрицательного числа корень не извлекают.',f:'√49 = 7, так как 7² = 49'},
+{b:'Корень из произведения и дроби',p:'Работает в обе стороны: можно разбить и можно собрать под один корень.',f:'√(ab) = √a · √b, √(a/b) = √a / √b'},
+{b:'Корень и квадрат',p:'Квадрат корня возвращает число, а корень из квадрата — его модуль.',f:'(√a)² = a, √(a²) = |a|'},
+{b:'Вынесение множителя',p:'Найди в числе под корнем полный квадрат: 4, 9, 16, 25, 36, 49…',f:'√72 = √(36 · 2) = 6√2'}],
+fig:()=>`<div class="board"><div>√72 = √(<mark>36</mark> · 2) = 6√2</div><div>√2 · √8 = √16 = 4</div><div>√${fr('49','64')} = ${fr('7','8')}</div></div><p class="cap">Ищем полный квадрат и выносим его корень за знак корня.</p>`,
+ex:{q:'Вычислите √2 · √32.',s:['√a · √b = √(ab).','√2 · √32 = √64.','√64 = 8.']},
+gen:[
+()=>{const k=pick([2,3,5]),[u,v]=two(1,4);return{q:`Вычислите √${k*u*u} · √${k*v*v}.`,a:k*u*v,u:'',h:['√a · √b = √(a · b).',`Перемножь числа под корнем: ${k*u*u} · ${k*v*v}.`],s:[`√${k*u*u} · √${k*v*v} = √${k*k*u*u*v*v}.`,`√${k*k*u*u*v*v} = ${k*u*v}, потому что ${k*u*v}² = ${k*k*u*u*v*v}.`]}},
+()=>{const[u,v]=two(2,9);return{q:`Вычислите √(${u*u} · ${v*v}).`,a:u*v,u:'',h:['√(ab) = √a · √b.',`√${u*u} = ${u}, √${v*v} = ${v}.`],s:[`√(${u*u} · ${v*v}) = ${u} · ${v} = ${u*v}.`]}},
+()=>{const n=ri(2,15);return{q:`Решите уравнение √x = ${n}.`,a:n*n,u:'',h:['Если √x = n, то x = n².'],s:[`x = ${n}² = ${n*n}.`]}},
+()=>{const m=ri(2,6),k=pick([2,3,5,7]);return{q:`Вычислите (${m}√${k})².`,a:m*m*k,u:'',h:['(ab)² = a² · b².','(√k)² = k.'],s:[`(${m}√${k})² = ${m}² · (√${k})² = ${m*m} · ${k} = ${m*m*k}.`]}},
+()=>{let u,v;do{u=ri(1,11);v=ri(2,12)}while(u>=v||gcd(u,v)>1);return{q:`Вычислите √(${u*u}/${v*v}).`,a:u/v,at:u+'/'+v,u:'',h:['√(a/b) = √a / √b.'],s:[`√(${u*u}/${v*v}) = √${u*u} / √${v*v} = ${u}/${v}.`]}},
+()=>{const s=ri(2,9),k=pick([2,3,5,6,7]);return{q:`Вынесите множитель из-под корня: √${s*s*k} = a√${k}. Найдите a.`,a:s,u:'',h:[`Найди полный квадрат, на который делится ${s*s*k}.`,`${s*s*k} = ${s*s} · ${k}.`],s:[`√${s*s*k} = √(${s*s} · ${k}) = √${s*s} · √${k} = ${s}√${k}.`,`a = ${s}.`]}}]},
+
+{id:'kvadratnye',name:'Квадратные уравнения',lead:'Уравнения вида ax² + bx + c = 0. Формула корней решает любое из них, а теорема Виета часто позволяет обойтись без формулы.',
+rules:[
+{b:'Вид уравнения',p:'a — старший коэффициент (не ноль), b — второй, c — свободный член.',f:'ax² + bx + c = 0'},
+{b:'Дискриминант',p:'По нему видно, сколько корней: D > 0 — два, D = 0 — один, D < 0 — корней нет.',f:'D = b² − 4ac'},
+{b:'Формула корней',p:'',f:'x = (−b ± √D) / 2a'},
+{b:'Неполные уравнения',p:'Если c = 0, выносим x за скобку: x(ax + b) = 0. Если b = 0: x² = −c/a.'},
+{b:'Теорема Виета',p:'Для приведённого уравнения x² + px + q = 0. Удобно подбирать целые корни.',f:'x₁ + x₂ = −p, x₁ · x₂ = q'}],
+fig:'parab',
+ex:{q:'Решите уравнение x² − 5x + 6 = 0.',s:['a = 1, b = −5, c = 6.','D = (−5)² − 4 · 1 · 6 = 25 − 24 = 1.','x = (5 ± 1)/2, x₁ = 3, x₂ = 2.','Проверка по Виета: 3 + 2 = 5, 3 · 2 = 6.']},
+gen:[
+()=>{const[r1,r2]=two(-9,9),b=-(r1+r2),c=r1*r2,lo=Math.min(r1,r2),hi=Math.max(r1,r2);return{q:`Найдите больший корень уравнения ${poly(1,b,c)} = 0.`,a:hi,u:'',h:['D = b² − 4ac, корни x = (−b ± √D)/2a.',`Или подбери корни по Виета: сумма ${S(-b)}, произведение ${S(c)}.`],s:[`D = ${P(b)}² − 4 · 1 · ${P(c)} = ${b*b-4*c}.`,`√D = ${hi-lo}.`,`x = (${S(-b)} ± ${hi-lo})/2: x₁ = ${S(lo)}, x₂ = ${S(hi)}.`,`Больший корень: ${S(hi)}.`]}},
+()=>{const a=ri(1,3),b=ri(-9,9),c=ri(-9,9)||5;return{q:`Найдите дискриминант уравнения ${poly(a,b,c)} = 0.`,a:b*b-4*a*c,u:'',h:['D = b² − 4ac.',`Здесь a = ${a}, b = ${S(b)}, c = ${S(c)}.`],s:[`D = ${P(b)}² − 4 · ${a} · ${P(c)} = ${b*b} ${-4*a*c<0?'−':'+'} ${Math.abs(4*a*c)} = ${b*b-4*a*c}.`]}},
+()=>{const[r1,r2]=two(-8,8);return{q:`Не решая уравнение ${poly(1,-(r1+r2),r1*r2)} = 0, найдите сумму его корней.`,a:r1+r2,u:'',h:['Теорема Виета: x₁ + x₂ = −p.','p — коэффициент при x, возьми его с противоположным знаком.'],s:[`p = ${S(-(r1+r2))}, значит x₁ + x₂ = ${S(r1+r2)}.`]}},
+()=>{const[r1,r2]=two(-8,8);return{q:`Не решая уравнение ${poly(1,-(r1+r2),r1*r2)} = 0, найдите произведение его корней.`,a:r1*r2,u:'',h:['Теорема Виета: x₁ · x₂ = q.','q — свободный член.'],s:[`q = ${S(r1*r2)}, значит x₁ · x₂ = ${S(r1*r2)}.`]}},
+()=>{const a=ri(1,4);let r;do{r=ri(-6,6)}while(!r);return{q:`Найдите ненулевой корень уравнения ${poly(a,-a*r,0)} = 0.`,a:r,u:'',h:['Это неполное уравнение: вынеси x за скобку.',`x(${lin(a,-a*r)}) = 0: один корень 0, второй — из скобки.`],s:[`x(${lin(a,-a*r)}) = 0.`,`${lin(a,-a*r)} = 0, x = ${S(r)}.`]}},
+()=>{const n=ri(2,12);return{q:`Найдите положительный корень уравнения x² − ${n*n} = 0.`,a:n,u:'',h:[`x² = ${n*n}.`,'Корни: x = ±√'+n*n+'.'],s:[`x² = ${n*n}, x = ±${n}.`,`Положительный корень: ${n}.`]}}]},
+
+{id:'neravenstva',name:'Неравенства',lead:'Решаются почти как уравнения. Ловушка одна: при делении на отрицательное число знак переворачивается.',
+rules:[
+{b:'Перенос слагаемых',p:'Слагаемое переносят в другую часть с противоположным знаком, знак неравенства не меняется.'},
+{b:'Умножение и деление',p:'На положительное число — знак тот же. На отрицательное — знак меняется на противоположный.',f:'−2x > 6 ⇔ x < −3'},
+{b:'Ответ промежутком',p:'Строгий знак — круглая скобка и пустая точка на прямой. Нестрогий — квадратная скобка и закрашенная точка.',f:'x > 3 → (3; +∞), x ≤ 2 → (−∞; 2]'},
+{b:'Система неравенств',p:'Решаем каждое неравенство и берём общую часть решений.'}],
+fig:()=>{const X=v=>20+(v+5)*28;let tk='';for(let v=-5;v<=6;v++)tk+=`<path d="M${X(v)} 72 v12" stroke="currentColor" stroke-width="1.5"/>${t(X(v),108,S(v),'text-anchor="middle"')}`;return`<svg viewBox="0 0 345 130"><path d="M${X(-2)} 78 L${X(3)} 78" stroke="var(--acc)" stroke-width="12" stroke-opacity=".45"/><path d="M8 78 L338 78" stroke="currentColor" stroke-width="2"/><path d="M330 72 l8 6 l-8 6" stroke="currentColor" stroke-width="2" fill="none"/>${tk}<circle cx="${X(-2)}" cy="78" r="7" fill="var(--bg)" stroke="var(--acc)" stroke-width="3"/><circle cx="${X(3)}" cy="78" r="7" fill="var(--acc)"/>${t(X(.5),45,'−2 < x ≤ 3','text-anchor="middle"')}</svg><p class="cap">Ответ (−2; 3]. Пустой кружок — точка не входит (строгий знак), закрашенный — входит.</p>`},
+ex:{q:'Решите неравенство 3x − 7 < x + 5.',s:['Переносим x влево, −7 вправо: 3x − x < 5 + 7.','2x < 12.','Делим на 2 (положительное число, знак не меняется): x < 6.','Ответ: (−∞; 6).']},
+gen:[
+()=>{const a=ri(2,6),k=ri(-5,8),b=ri(1,10)*pick([1,-1]),c=a*k+b;return{q:`Найдите наименьшее целое решение неравенства ${lin(a,b)} > ${S(c)}.`,a:k+1,u:'',h:[`Перенеси ${S(b)} в правую часть с противоположным знаком.`,`Раздели на ${a}: число положительное, знак не меняется. Неравенство строгое.`],s:[`${a}x > ${S(c)} ${b<0?'+':'−'} ${Math.abs(b)} = ${S(a*k)}.`,`x > ${S(k)}.`,`Наименьшее целое число больше ${S(k)} — это ${S(k+1)}.`]}},
+()=>{const a=ri(2,6),k=ri(-5,5);return{q:`Найдите наибольшее целое решение неравенства −${a}x > ${S(a*k)}.`,a:-k-1,u:'',h:[`Раздели обе части на −${a}.`,'При делении на отрицательное число знак неравенства меняется!'],s:[`Делим на −${a} и меняем знак: x < ${S(-k)}.`,`Наибольшее целое число меньше ${S(-k)} — это ${S(-k-1)}.`]}},
+()=>{const a=ri(2,6),k=ri(-5,8);return{q:`Найдите наименьшее целое решение неравенства ${a}x ≥ ${S(a*k)}.`,a:k,u:'',h:[`Раздели обе части на ${a}.`,'Знак нестрогий: граничное число тоже подходит.'],s:[`x ≥ ${S(k)}.`,`Неравенство нестрогое, поэтому ${S(k)} подходит. Ответ: ${S(k)}.`]}},
+()=>{const p=ri(-6,3),q=p+ri(2,7);return{q:`Сколько целых решений имеет система: x > ${S(p)} и x < ${S(q)}?`,a:q-p-1,u:'',h:[`Общая часть решений: ${S(p)} < x < ${S(q)}.`,'Неравенства строгие, концы не входят. Выпиши целые числа между ними.'],s:[`${S(p)} < x < ${S(q)}.`,`Целые: ${range(p+1,q-p-1)} — всего ${q-p-1}.`]}},
+()=>{const lo=ri(-4,3),hi=lo+ri(2,6),a=ri(2,4),b=ri(1,5)*pick([1,-1]);return{q:`Сколько целых решений у двойного неравенства ${S(a*lo+b)} < ${lin(a,b)} ≤ ${S(a*hi+b)}?`,a:hi-lo,u:'',h:[`${b>0?'Вычти':'Прибавь'} ${Math.abs(b)} во всех трёх частях, потом раздели на ${a}.`,'Левый конец не входит, правый входит.'],s:[`${S(a*lo)} < ${a}x ≤ ${S(a*hi)}.`,`${S(lo)} < x ≤ ${S(hi)}.`,`Целые: ${range(lo+1,hi-lo)} — всего ${hi-lo}.`]}}]},
+
+{id:'stepeni',name:'Степени и стандартный вид',lead:'Степень с отрицательным показателем — это дробь. А стандартный вид числа помогает записывать очень большие и очень маленькие числа.',
+rules:[
+{b:'Нулевой и отрицательный показатель',p:'',f:'a⁰ = 1, a⁻ⁿ = 1/aⁿ'},
+{b:'Действия со степенями',p:'При умножении показатели складываются, при делении вычитаются, при возведении в степень — перемножаются.',f:'aᵐ · aⁿ = aᵐ⁺ⁿ, aᵐ : aⁿ = aᵐ⁻ⁿ, (aᵐ)ⁿ = aᵐⁿ'},
+{b:'Стандартный вид числа',p:'Число записывают как a · 10ⁿ, где 1 ≤ a < 10. Показатель n — порядок числа.',f:'32 000 = 3,2 · 10⁴'},
+{b:'Маленькие числа',p:'Запятую сдвигаем вправо — порядок отрицательный: на сколько знаков сдвинули, такое и n.',f:'0,00045 = 4,5 · 10⁻⁴'}],
+fig:()=>`<div class="board"><div>2⁻³ = ${fr('1','2³')} = ${fr('1','8')}</div><div>5⁻² · 5⁴ = 5² = 25</div><div>0,000<mark>45</mark> = 4,5 · 10⁻⁴</div></div><p class="cap">Минус в показателе переворачивает степень в дробь, а показатели при умножении складываются.</p>`,
+ex:{q:'Вычислите 5⁻² · 5⁴.',s:['При умножении степеней с одинаковым основанием показатели складываются.','−2 + 4 = 2.','5² = 25.']},
+gen:[
+()=>{const a=pick([2,3,4,5,10]),n=a>=5?ri(1,2):ri(1,3),d=a**n;return{q:`Вычислите ${a}${sup(-n)}.`,a:1/d,at:'1/'+d,u:'',h:['a⁻ⁿ = 1/aⁿ.'],s:[`${a}${sup(-n)} = 1/${a}${sup(n)} = 1/${d}.`]}},
+()=>{const a=pick([2,3,5]),s=ri(0,a===2?5:2),m=ri(-4,6),n=s-m;return{q:`Вычислите ${a}${sup(m)} · ${a}${sup(n)}.`,a:a**s,u:'',h:['aᵐ · aⁿ = aᵐ⁺ⁿ.',`Сложи показатели: ${S(m)} + ${P(n)}.`],s:[`${S(m)} + ${P(n)} = ${s}.`,`${a}${sup(s)} = ${a**s}.`]}},
+()=>{const a=pick([2,3,5]),s=ri(0,a===2?5:2),m=ri(-3,6),n=m-s;return{q:`Вычислите ${a}${sup(m)} : ${a}${sup(n)}.`,a:a**s,u:'',h:['aᵐ : aⁿ = aᵐ⁻ⁿ.',`Вычти показатели: ${S(m)} − ${P(n)}.`],s:[`${S(m)} − ${P(n)} = ${s}.`,`${a}${sup(s)} = ${a**s}.`]}},
+()=>{const mt=pick([12,15,18,23,25,32,36,45,47,52,64,75,81,96]),n=pick([-6,-5,-4,-3,-2,-1,1,2,3,4,5,6]);const str=n>=1?String(mt*10**(n-1)).replace(/\B(?=(\d{3})+(?!\d))/g,' '):'0,'+'0'.repeat(-n-1)+mt;const mS=String(mt/10).replace('.',',');return{q:`Запишите число ${str} в стандартном виде a · 10ⁿ. Найдите n.`,a:n,u:'',h:[`В стандартном виде 1 ≤ a < 10, здесь a = ${mS}.`,'Считай, на сколько знаков сдвинулась запятая: влево — n положительный, вправо — отрицательный.'],s:[`${str} = ${mS} · 10${sup(n)}.`,`n = ${S(n)}.`]}}]}
+];
+
+/* ---------- РУССКИЙ ЯЗЫК ---------- */
+const shuf=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
+const mc=(q,bank,h,opts)=>()=>{const it=pick(bank);return{q:q(it),o:shuf(opts||[it.r,...it.w]),ok:it.r,h,s:it.s}};
+const tw=(q,bank,h,f)=>()=>{const it=pick(bank);return{q:q(it),w:f(it),ok:it.r,h,s:it.s}};
+const sn=(h,c)=>`<div class="sent">${h}</div><p class="cap">${c}</p>`;
+const PQ=()=>'Выберите предложение с правильной пунктуацией.';
+
+const RUS=[
+{id:'slovosochetanie',name:'Словосочетание',lead:'Два слова, связанных по смыслу и грамматически: от главного слова задаём вопрос к зависимому. Вид связи зависит от того, как ведёт себя зависимое слово.',
+rules:[
+{b:'Что не словосочетание',p:'Подлежащее со сказуемым (это основа), слово с предлогом, однородные члены (мама и папа), сложные формы слова (буду читать, более красивый).'},
+{b:'Согласование',p:'Зависимое слово повторяет род, число и падеж главного. Обычно прилагательное, причастие, местоимение или порядковое числительное при существительном.',f:'новый дом → нового дома'},
+{b:'Управление',p:'Зависимое — существительное или местоимение в нужном падеже. Главное слово меняется, а зависимое остаётся в своём падеже.',f:'читать книгу → читал книгу'},
+{b:'Примыкание',p:'Зависимое слово неизменяемое: наречие, инфинитив, деепричастие.',f:'быстро бежать, хочу спать, шёл улыбаясь'},
+{b:'Как проверить',p:'Поставь главное слово в другую форму и посмотри, что стало с зависимым.'}],
+fig:()=>sn('<span class="g">новый</span> дом → <span class="g">нового</span> дома<br>читать <span class="g">книгу</span> → читал <span class="g">книгу</span><br><span class="g">быстро</span> бежать → <span class="g">быстро</span> бежал','Меняем главное слово. Зависимое меняется вместе с ним — согласование; остаётся в своём падеже — управление; не может измениться вообще — примыкание.'),
+ex:{q:'Определите вид связи в словосочетании «письмо другу».',s:['Главное слово — письмо, от него вопрос: письмо (кому?) другу.','Меняем главное: письма другу, письмом другу. Зависимое не меняется, оно в дательном падеже.','Зависимое — существительное в косвенном падеже, это управление.']},
+gen:[mc(it=>`Определите вид связи в словосочетании «${it.x}».`,[
+{x:'новый дом',r:'согласование',s:['Главное слово — дом, зависимое — новый (какой?).','Нового дома, новому дому — зависимое меняется вместе с главным. Это согласование.']},
+{x:'читать книгу',r:'управление',s:['Главное — читать, зависимое — книгу (что?).','Читал книгу, читаю книгу — зависимое остаётся в винительном падеже. Это управление.']},
+{x:'быстро бежать',r:'примыкание',s:['Главное — бежать, зависимое — быстро (как?).','Быстро — наречие, оно не изменяется. Это примыкание.']},
+{x:'письмо другу',r:'управление',s:['Главное — письмо, зависимое — другу (кому?).','Письма другу, письмом другу — зависимое в дательном падеже не меняется. Управление.']},
+{x:'мой брат',r:'согласование',s:['Главное — брат, зависимое — мой (чей?).','Моего брата, моему брату — местоимение меняется вместе с существительным. Согласование.']},
+{x:'очень интересный',r:'примыкание',s:['Главное — интересный, зависимое — очень (в какой степени?).','Очень — наречие, неизменяемое слово. Примыкание.']},
+{x:'хочу спать',r:'примыкание',s:['Главное — хочу, зависимое — спать (что делать?).','Спать — инфинитив, неизменяемая форма. Примыкание.']},
+{x:'дом из кирпича',r:'управление',s:['Главное — дом, зависимое — из кирпича (из чего?).','Дома из кирпича, домом из кирпича — зависимое не меняется. Управление.']},
+{x:'шёл улыбаясь',r:'примыкание',s:['Главное — шёл, зависимое — улыбаясь (как?).','Улыбаясь — деепричастие, оно не изменяется. Примыкание.']},
+{x:'третий этаж',r:'согласование',s:['Главное — этаж, зависимое — третий (который?).','Третьего этажа, третьему этажу — числительное меняется вместе с существительным. Согласование.']},
+{x:'думать о будущем',r:'управление',s:['Главное — думать, зависимое — о будущем (о чём?).','Думал о будущем, думаем о будущем — зависимое в предложном падеже не меняется. Управление.']}],
+['Найди главное слово: от него задаём вопрос к зависимому.','Поставь главное слово в другую форму. Зависимое изменилось так же — согласование; осталось в своём падеже — управление; неизменяемое слово (наречие, инфинитив, деепричастие) — примыкание.'],
+['согласование','управление','примыкание'])]},
+
+{id:'tire',name:'Главные члены и тире',lead:'Грамматическая основа — подлежащее и сказуемое. Когда связки «является» нет, между ними иногда нужно тире.',
+rules:[
+{b:'Подлежащее и сказуемое',p:'Подлежащее отвечает на вопрос кто? что?, подчёркивается одной чертой. Сказуемое — что делает? что такое? каков?, подчёркивается двумя.'},
+{b:'Виды сказуемого',p:'Простое глагольное (читает), составное глагольное (начал читать, хочу петь), составное именное (был врачом, стал сильным).'},
+{b:'Тире ставится',p:'Если подлежащее и сказуемое выражены существительными в именительном падеже, числительными, инфинитивами или их сочетаниями.',f:'Москва — столица. Жить — Родине служить.'},
+{b:'Тире не ставится',p:'Если подлежащее — личное местоимение, если перед сказуемым есть «не» или сравнительный союз как, будто, словно.',f:'Он врач. Москва не деревня.'}],
+fig:()=>sn('<span class="p">Москва</span> <span class="m">—</span> <span class="s">столица</span> России.<br><span class="p">Он</span> <span class="s">врач</span>.','Одна черта — подлежащее, две — сказуемое. Во втором предложении тире нет: подлежащее выражено местоимением.'),
+ex:{q:'Нужно ли тире: «Берёза … красивое дерево»?',s:['Подлежащее берёза — существительное в именительном падеже.','Сказуемое дерево — тоже существительное в именительном падеже.','Связки нет, отрицания и сравнительного союза нет, значит тире нужно: Берёза — красивое дерево.']},
+gen:[mc(it=>`Нужно ли тире между подлежащим и сказуемым: «${it.x}»?`,[
+{x:'Москва … столица России.',r:'тире нужно',s:['Москва и столица — существительные в именительном падеже.','Ставим тире: Москва — столица России.']},
+{x:'Он … врач.',r:'тире не нужно',s:['Подлежащее он — личное местоимение.','Тире не ставится: Он врач.']},
+{x:'Дважды два … четыре.',r:'тире нужно',s:['Оба главных члена выражены числительными.','Ставим тире: Дважды два — четыре.']},
+{x:'Жить … Родине служить.',r:'тире нужно',s:['Подлежащее и сказуемое — инфинитивы: жить, служить.','Тире нужно: Жить — Родине служить.']},
+{x:'Москва … не деревня.',r:'тире не нужно',s:['Перед сказуемым стоит отрицание не.','Тире не ставится: Москва не деревня.']},
+{x:'Мой брат … инженер.',r:'тире нужно',s:['Брат и инженер — существительные в именительном падеже.','Мой брат — инженер.']},
+{x:'Небо … как море.',r:'тире не нужно',s:['Сказуемое присоединено сравнительным союзом как.','Тире не ставится: Небо как море.']},
+{x:'Ты … мой лучший друг.',r:'тире не нужно',s:['Подлежащее ты — личное местоимение.','Ты мой лучший друг.']},
+{x:'Берёза … красивое дерево.',r:'тире нужно',s:['Оба главных члена — существительные в именительном падеже.','Берёза — красивое дерево.']},
+{x:'Расстояние до города … сорок километров.',r:'тире нужно',s:['Подлежащее — существительное, сказуемое — числительное с существительным.','Расстояние до города — сорок километров.']}],
+['Найди подлежащее и сказуемое и определи, чем они выражены.','Тире: сущ. + сущ., числ. + числ., инф. + инф. Нет тире: подлежащее — личное местоимение, перед сказуемым «не» или союз как, будто, словно.'],
+['тире нужно','тире не нужно'])]},
+
+{id:'odnosostavnye',name:'Односоставные предложения',lead:'В основе один главный член — только сказуемое или только подлежащее. Тип определяем по тому, чем этот член выражен.',
+rules:[
+{b:'Определённо-личное',p:'Глагол 1-го или 2-го лица, деятель ясен: я, ты, мы, вы.',f:'Люблю грозу в начале мая.'},
+{b:'Неопределённо-личное',p:'Глагол 3-го лица мн. ч. или прошедшего времени мн. ч. Кто действует, неизвестно или не важно.',f:'В дверь постучали.'},
+{b:'Обобщённо-личное',p:'Действие относится к любому человеку. Чаще всего пословицы.',f:'Тише едешь — дальше будешь.'},
+{b:'Безличное',p:'Действие или состояние без деятеля, и подставить его нельзя.',f:'Светает. Мне холодно.'},
+{b:'Назывное',p:'Есть только подлежащее. Сообщает, что предмет или явление существует.',f:'Ночь. Улица. Фонарь.'}],
+fig:()=>sn('<span class="s">Светает</span>.<br><span class="o">Зимнее</span> <span class="p">утро</span>.<br><span class="s">Люблю</span> <span class="d">грозу</span>.','Один главный член: в первом и третьем это сказуемое, во втором подлежащее. Волнистая черта — определение, пунктир — дополнение.'),
+ex:{q:'Определите тип предложения: «Меня знобит».',s:['Главный член — знобит, это сказуемое.','Подставить подлежащее нельзя: «кто знобит?» — никто.','Состояние без деятеля — безличное предложение.']},
+gen:[mc(it=>`Определите тип односоставного предложения: «${it.x}»`,[
+{x:'Светает.',r:'безличное',s:['Главный член — сказуемое светает.','Деятеля нет и подставить его нельзя — безличное.']},
+{x:'Ночь.',r:'назывное',s:['Есть только подлежащее ночь.','Предложение сообщает, что явление есть, — назывное.']},
+{x:'Люблю грозу в начале мая.',r:'определённо-личное',s:['Сказуемое люблю — глагол 1-го лица ед. ч.','Деятель ясен — я. Определённо-личное.']},
+{x:'В дверь постучали.',r:'неопределённо-личное',s:['Сказуемое постучали — прошедшее время, мн. ч.','Кто стучал, неизвестно — неопределённо-личное.']},
+{x:'Меня знобит.',r:'безличное',s:['Сказуемое знобит, подлежащего нет и быть не может.','Безличное.']},
+{x:'Зимнее утро.',r:'назывное',s:['Подлежащее утро с определением, сказуемого нет.','Назывное.']},
+{x:'Иди сюда!',r:'определённо-личное',s:['Сказуемое иди — повелительное наклонение, 2-е лицо.','Деятель ясен — ты. Определённо-личное.']},
+{x:'В газетах пишут о погоде.',r:'неопределённо-личное',s:['Пишут — 3-е лицо мн. ч.','Кто именно пишет, не важно — неопределённо-личное.']},
+{x:'Цыплят по осени считают.',r:'обобщённо-личное',s:['Считают — 3-е лицо мн. ч., но смысл обобщённый.','Это пословица про любого человека — обобщённо-личное.']},
+{x:'Мне не спится.',r:'безличное',s:['Сказуемое не спится, подлежащего нет.','Состояние без деятеля — безличное.']}],
+['Найди единственный главный член: это подлежащее или сказуемое?','Глагол 1–2 лица — определённо-личное; 3 л. мн. ч. без деятеля — неопределённо-личное; пословица про любого — обобщённо-личное; деятеля быть не может — безличное; только подлежащее — назывное.'],
+['определённо-личное','неопределённо-личное','обобщённо-личное','безличное','назывное'])]},
+
+{id:'odnorodnye',name:'Однородные члены',lead:'Члены предложения, которые отвечают на один вопрос и относятся к одному слову. Знаки между ними зависят от союзов и обобщающего слова.',
+rules:[
+{b:'Без союзов',p:'Между однородными членами ставится запятая.',f:'книги, тетради, ручки'},
+{b:'Союзы и, или',p:'Одиночный союз — запятой нет. Повторяющийся (и…и, ни…ни) — запятая перед вторым союзом.',f:'и зиму, и лето'},
+{b:'Союзы а, но, однако',p:'Перед противительным союзом запятая ставится всегда.',f:'тёплый, но пасмурный'},
+{b:'Обобщающее слово',p:'Перед перечислением — двоеточие, после перечисления — тире.',f:'цветы: розы, астры / розы, астры — всё'},
+{b:'Неоднородные определения',p:'Описывают предмет с разных сторон, запятая между ними не ставится.',f:'тёплый летний вечер'}],
+fig:()=>sn('В саду <span class="s">росли</span> <span class="p">цветы</span><span class="m">:</span> <span class="p">розы</span><span class="m">,</span> <span class="p">астры</span> <span class="m">и</span> <span class="p">пионы</span>.','Цветы — обобщающее слово, после него двоеточие. Однородные подлежащие идут через запятую, перед одиночным «и» запятой нет.'),
+ex:{q:'Расставьте знаки: «Я не люблю ни жару ни холод».',s:['Ни…ни — повторяющийся союз.','Запятая ставится перед вторым «ни», перед первым — нет.','Я не люблю ни жару, ни холод.']},
+gen:[mc(PQ,[
+{r:'На столе лежали книги, тетради и ручки.',w:['На столе лежали книги, тетради, и ручки.','На столе лежали книги тетради и ручки.'],s:['Книги, тетради, ручки — однородные подлежащие.','Без союза — запятая, перед одиночным «и» запятой нет.']},
+{r:'Я люблю и зиму, и лето.',w:['Я люблю и зиму и лето.','Я люблю, и зиму, и лето.'],s:['Союз и…и повторяется.','Запятая перед вторым «и», но не перед первым.']},
+{r:'День был тёплый, но пасмурный.',w:['День был тёплый но пасмурный.','День был, тёплый, но пасмурный.'],s:['Но — противительный союз.','Перед «но» между однородными членами всегда запятая.']},
+{r:'В саду росли цветы: розы, астры, пионы.',w:['В саду росли цветы, розы, астры, пионы.','В саду росли цветы розы, астры, пионы.'],s:['Цветы — обобщающее слово перед однородными членами.','После него ставится двоеточие.']},
+{r:'Розы, астры, пионы — всё цвело в саду.',w:['Розы, астры, пионы: всё цвело в саду.','Розы, астры, пионы, всё цвело в саду.'],s:['Обобщающее слово «всё» стоит после перечисления.','Перед ним ставится тире.']},
+{r:'Был тёплый летний вечер.',w:['Был тёплый, летний вечер.','Был, тёплый летний вечер.'],s:['Тёплый — про погоду, летний — про время года: разные стороны.','Определения неоднородные, запятая не нужна.']},
+{r:'Ни дождь, ни ветер не остановили нас.',w:['Ни дождь ни ветер не остановили нас.','Ни дождь, ни ветер, не остановили нас.'],s:['Ни…ни — повторяющийся союз, запятая перед вторым «ни».','После последнего однородного члена запятая не ставится.']}],
+['Найди однородные члены и союзы между ними.','Одиночное и/или — без запятой; а, но и повторяющиеся союзы — с запятой; обобщающее слово впереди — двоеточие, позади — тире.'])]},
+
+{id:'obosoblenie',name:'Обособленные члены',lead:'Обособленные определения и обстоятельства выделяются голосом, а на письме — запятыми. Чаще всего это причастные и деепричастные обороты.',
+rules:[
+{b:'Причастный оборот',p:'Обособляется, если стоит после определяемого слова. Перед ним — не обособляется.',f:'Дорога, ведущая к дому, … / Ведущая к дому дорога …'},
+{b:'Определение к местоимению',p:'Определение, относящееся к личному местоимению, обособляется в любом месте.',f:'Уставшие, мы сели отдохнуть.'},
+{b:'Деепричастный оборот',p:'Обособляется всегда, где бы ни стоял. Одиночное деепричастие тоже обычно обособляется.',f:'Закончив работу, мы пошли домой.'},
+{b:'Не обособляются',p:'Фразеологизмы с деепричастием: работать не покладая рук, бежать сломя голову, слушать затаив дыхание.'}],
+fig:()=>sn('<span class="p">Дорога</span><span class="m">,</span> <span class="o">ведущая к дому</span><span class="m">,</span> <span class="s">заросла</span> <span class="d">травой</span>.<br><span class="b">Закончив работу</span><span class="m">,</span> <span class="p">мы</span> <span class="s">пошли</span> <span class="b">домой</span>.','Волнистая черта — определение (причастный оборот), точки — обстоятельство (деепричастный оборот; в тетради его чертят точка-тире).'),
+ex:{q:'Расставьте знаки: «Мальчик шёл размахивая портфелем».',s:['Размахивая — деепричастие (что делая?), у него есть зависимое слово.','Это деепричастный оборот, он обособляется всегда.','Мальчик шёл, размахивая портфелем.']},
+gen:[mc(PQ,[
+{r:'Дорога, ведущая к дому, заросла травой.',w:['Дорога ведущая к дому, заросла травой.','Дорога, ведущая к дому заросла травой.'],s:['Причастный оборот стоит после слова «дорога».','Выделяется запятыми с двух сторон.']},
+{r:'Ведущая к дому дорога заросла травой.',w:['Ведущая к дому, дорога заросла травой.','Ведущая к дому дорога, заросла травой.'],s:['Причастный оборот стоит перед определяемым словом «дорога».','Такой оборот не обособляется.']},
+{r:'Закончив работу, мы пошли домой.',w:['Закончив работу мы пошли домой.','Закончив, работу мы пошли домой.'],s:['«Закончив работу» — деепричастный оборот.','Обособляется целиком, запятая после всего оборота.']},
+{r:'Мальчик шёл, размахивая портфелем.',w:['Мальчик шёл размахивая портфелем.','Мальчик, шёл размахивая портфелем.'],s:['«Размахивая портфелем» — деепричастный оборот.','Обособляется всегда.']},
+{r:'Уставшие, мы сели отдохнуть.',w:['Уставшие мы сели отдохнуть.','Уставшие мы, сели отдохнуть.'],s:['Определение «уставшие» относится к личному местоимению «мы».','Такое определение обособляется.']},
+{r:'Он работал не покладая рук.',w:['Он работал, не покладая рук.','Он, работал не покладая рук.'],s:['«Не покладая рук» — фразеологизм, значит «усердно».','Фразеологизмы не обособляются.']},
+{r:'Лес, освещённый солнцем, казался золотым.',w:['Лес освещённый солнцем казался золотым.','Лес, освещённый солнцем казался золотым.'],s:['Причастный оборот после слова «лес».','Выделяется запятыми с двух сторон.']}],
+['Найди причастный или деепричастный оборот и его границы.','Причастный — обособляем, если стоит после главного слова. Деепричастный — всегда, кроме фразеологизмов.'])]},
+
+{id:'vvodnye',name:'Вводные слова и обращения',lead:'Вводные слова и обращения не являются членами предложения, поэтому их выделяют запятыми и не подчёркивают.',
+rules:[
+{b:'Обращение',p:'Называет того, к кому обращаются. В середине предложения выделяется запятыми с обеих сторон.',f:'Мама, посмотри! Посмотри, мама, на небо.'},
+{b:'Вводные слова',p:'Показывают отношение говорящего: уверенность (конечно), сомнение (наверное, может быть), чувства (к счастью), порядок мыслей (во-первых, итак), источник (по-моему).',f:'К счастью, дождь закончился.'},
+{b:'Как проверить',p:'Вводное слово можно убрать, и смысл предложения сохранится. Вопрос к нему задать нельзя.'},
+{b:'Никогда не вводные',p:'вдруг, вряд ли, даже, именно, почти, якобы, будто — запятыми не выделяются.'}],
+fig:()=>sn('<span class="m">К счастью,</span> <span class="p">дождь</span> <span class="s">закончился</span>.<br><span class="s">Посмотри</span><span class="m">, мама,</span> на небо!','Вводное слово и обращение не члены предложения: их не подчёркивают, а выделяют запятыми.'),
+ex:{q:'Расставьте знаки: «Здравствуй дорогой друг!»',s:['«Дорогой друг» — обращение: так называют того, к кому говорят.','«Дорогой» — часть обращения, внутри обращения запятая не нужна.','Здравствуй, дорогой друг!']},
+gen:[mc(PQ,[
+{r:'К счастью, дождь закончился.',w:['К счастью дождь закончился.','К, счастью дождь закончился.'],s:['«К счастью» — вводное сочетание, выражает чувство.','Выделяется запятой.']},
+{r:'Мама, посмотри на небо!',w:['Мама посмотри на небо!','Мама, посмотри, на небо!'],s:['«Мама» — обращение в начале предложения.','После него запятая.']},
+{r:'Посмотри, мама, на небо!',w:['Посмотри мама, на небо!','Посмотри, мама на небо!'],s:['Обращение в середине предложения.','Выделяется запятыми с обеих сторон.']},
+{r:'Он, конечно, придёт.',w:['Он конечно придёт.','Он, конечно придёт.'],s:['«Конечно» — вводное слово, выражает уверенность.','В середине предложения — запятые с двух сторон.']},
+{r:'Наверное, будет дождь.',w:['Наверное будет дождь.','Наверное будет, дождь.'],s:['«Наверное» — вводное слово, выражает неуверенность.','Выделяется запятой.']},
+{r:'Здравствуй, дорогой друг!',w:['Здравствуй дорогой друг!','Здравствуй, дорогой, друг!'],s:['«Дорогой друг» — обращение.','Перед ним запятая, внутри обращения запятой нет.']},
+{r:'Я вдруг вспомнил о встрече.',w:['Я, вдруг, вспомнил о встрече.','Я вдруг, вспомнил о встрече.'],s:['«Вдруг» — наречие, а не вводное слово: к нему есть вопрос (как вспомнил?).','Запятые не нужны.']}],
+['Найди обращение (к кому говорят) или вводное слово (отношение говорящего).','Попробуй убрать слово: если смысл не пострадал и вопрос к нему не задать — это вводное слово, выделяй запятыми.'])]},
+
+{id:'n-nn',name:'Повторение: Н и НН',lead:'Сколько Н писать, зависит от того, прилагательное перед нами или причастие, и от суффикса. Сначала определи часть речи, потом проверь суффикс.',
+rules:[
+{b:'Суффиксы -ан-, -ян-, -ин-',p:'В прилагательных пишется одна Н. Исключения: стеклянный, оловянный, деревянный.',f:'кожаный, глиняный, гусиный'},
+{b:'Суффиксы -онн-, -енн-',p:'Две Н. Исключение: ветреный (но безветренный).',f:'соломенный, клюквенный, станционный'},
+{b:'Основа на Н + суффикс -н-',p:'На стыке получается НН.',f:'туман + н → туманный, длин + н → длинный'},
+{b:'Причастия: НН',p:'Если есть приставка (кроме не-), зависимое слово, суффикс -ова-/-ева- или глагол совершенного вида.',f:'прочитанная книга, жаренная на масле, маринованный'},
+{b:'Отглагольные прилагательные: Н',p:'Без приставки, без зависимых слов, от глагола несовершенного вида. Исключения: нежданный, невиданный, неслыханный, медленный, священный, чеканный.',f:'жареная картошка, раненый боец'},
+{b:'Краткие причастия',p:'Всегда одна Н.',f:'книга прочитана, письма отправлены'}],
+fig:()=>sn('кожа<span class="g">н</span>ый · деревя<span class="g">нн</span>ый<br>жаре<span class="g">н</span>ая картошка<br>жаре<span class="g">нн</span>ая <span class="d">на масле</span> картошка','Появилось зависимое слово «на масле» — перед нами причастие, и Н стало две.'),
+ex:{q:'Вставьте Н или НН: «ране..ый в руку боец».',s:['Слово образовано от глагола «ранить», значит, правило про суффиксы -ан-/-ян- тут не работает.','Есть зависимые слова «в руку» — значит, это причастие.','Причастие с зависимым словом пишется с НН: раненный в руку боец. Без зависимых: раненый боец.']},
+gen:[tw(it=>`Вставь Н или НН: «${it.x}». Напиши слово целиком или только пропущенные буквы.`,[
+{x:'деревя..ый',r:'деревянный',g:'нн',s:['Суффикс -ян- обычно пишется с одной Н.','Но «деревянный» — исключение, как стеклянный и оловянный: НН.']},
+{x:'кожа..ый',r:'кожаный',g:'н',s:['Прилагательное от «кожа» с суффиксом -ан-.','Одна Н: кожаный.']},
+{x:'серебря..ый',r:'серебряный',g:'н',s:['Суффикс -ян-, слово не из исключений.','Одна Н: серебряный.']},
+{x:'стекля..ый',r:'стеклянный',g:'нн',s:['Суффикс -ян- даёт одну Н, но «стеклянный» — исключение.','НН: стеклянный.']},
+{x:'гуси..ый',r:'гусиный',g:'н',s:['Суффикс -ин-.','Одна Н: гусиный.']},
+{x:'соломе..ый',r:'соломенный',g:'нн',s:['Суффикс -енн-.','НН: соломенный.']},
+{x:'клюкве..ый',r:'клюквенный',g:'нн',s:['Суффикс -енн-.','НН: клюквенный.']},
+{x:'ветре..ый день',r:'ветреный',g:'н',s:['Суффикс -ен-, «ветреный» — исключение.','Одна Н. Но «безветренный» — с НН.']},
+{x:'тума..ый',r:'туманный',g:'нн',s:['Основа «туман» оканчивается на Н, суффикс тоже -н-.','На стыке НН: туманный.']},
+{x:'дли..ый',r:'длинный',g:'нн',s:['Основа «длин-» (длина) на Н плюс суффикс -н-.','НН: длинный.']},
+{x:'жаре..ая картошка',r:'жареная',g:'н',s:['Нет приставки и зависимых слов, «жарить» — несовершенный вид.','Это отглагольное прилагательное: одна Н.']},
+{x:'жаре..ая на масле картошка',r:'жаренная',g:'нн',s:['Есть зависимые слова «на масле».','Это причастие: НН.']},
+{x:'прочита..ая книга',r:'прочитанная',g:'нн',s:['«Прочитать» — глагол совершенного вида, есть приставка про-.','Причастие: НН.']},
+{x:'марино..ые грибы',r:'маринованные',g:'нн',s:['Суффикс -ова- (мариновать).','С ним всегда НН.']},
+{x:'книга прочита..а',r:'прочитана',g:'н',s:['Это краткое причастие (какова? что сделана?).','В кратких причастиях одна Н.']},
+{x:'неслыха..ый',r:'неслыханный',g:'нн',s:['Отглагольное прилагательное с не- обычно сохраняет одну Н.','Но «неслыханный» — исключение: НН.']},
+{x:'ране..ый боец',r:'раненый',g:'н',s:['Без приставки и зависимых слов.','Отглагольное прилагательное: одна Н.']},
+{x:'ране..ый в руку боец',r:'раненный',g:'нн',s:['Есть зависимые слова «в руку».','Это причастие: НН.']}],
+['Определи часть речи: прилагательное от существительного или от глагола? Полное или краткое?','От существительного смотри на суффикс (-ан/-ян/-ин — Н, -онн/-енн — НН). От глагола: приставка, зависимое слово, -ова-/-ева- или совершенный вид — НН; иначе Н. Краткое причастие — всегда Н.'],
+it=>[it.r,it.g])]},
+
+{id:'ne',name:'Повторение: НЕ',lead:'Слитно или раздельно — решает часть речи и смысл. Глаголы почти всегда пишутся с НЕ раздельно, а у существительных и прилагательных всё зависит от смысла.',
+rules:[
+{b:'Без НЕ не употребляется',p:'Тогда всегда слитно, любая часть речи.',f:'ненавидеть, негодовать, небрежный, неряха'},
+{b:'Глаголы и деепричастия',p:'Раздельно (кроме слов, которых нет без НЕ).',f:'не был, не зная правил'},
+{b:'Существительные, прилагательные, наречия на -о',p:'Слитно, если можно заменить синонимом без НЕ. Раздельно, если есть противопоставление с союзом «а».',f:'неправда (= ложь), но: не правда, а ложь'},
+{b:'Усиление отрицания',p:'После слов «совсем», «вовсе», «далеко», «отнюдь» — раздельно.',f:'вовсе не интересный'},
+{b:'Причастия',p:'Полные без зависимых слов — слитно, с зависимыми словами — раздельно. Краткие — раздельно.',f:'непрочитанная книга, не прочитанная мною книга'}],
+fig:()=>sn('<span class="g">не</span>правда = ложь<br><span class="g">не</span> правда<span class="m">, а</span> ложь<br><span class="g">не</span> был · <span class="g">не</span>навидеть','Есть синоним без НЕ — пишем слитно. Есть противопоставление с «а» или это глагол — раздельно. Слово без НЕ не живёт — слитно.'),
+ex:{q:'Как пишется: «Дом стоял (не)далеко от реки»?',s:['«Недалеко» — наречие на -о.','Противопоставления нет, можно заменить синонимом: близко.','Пишем слитно: недалеко от реки.']},
+gen:[tw(it=>`Как пишется НЕ? Перепиши слово из скобок правильно: «${it.c}»`,[
+{c:'Я (не)навижу ложь.',r:'ненавижу',s:['Без НЕ слово «навидеть» не употребляется.','Слитно: ненавижу.']},
+{c:'Он (не)был дома.',r:'не был',s:['«Был» — глагол.','С глаголами НЕ раздельно: не был.']},
+{c:'Это (не)правда, а ложь.',r:'не правда',s:['Есть противопоставление с союзом «а».','Раздельно: не правда, а ложь.']},
+{c:'Всё это (не)правда.',r:'неправда',s:['Можно заменить синонимом «ложь».','Слитно: неправда.']},
+{c:'Мы жили в (не)высоком доме.',r:'невысоком',s:['Можно заменить синонимом «низком».','Слитно: невысоком.']},
+{c:'Дом был (не)высокий, а низкий.',r:'не высокий',s:['Противопоставление с союзом «а».','Раздельно: не высокий, а низкий.']},
+{c:'Ученик ответил (не)брежно.',r:'небрежно',s:['Без НЕ слово «брежно» не употребляется.','Слитно: небрежно.']},
+{c:'Он шёл, (не)смотря под ноги.',r:'не смотря',s:['«Смотря» — деепричастие (что делая?), можно спросить «куда не смотря?».','С деепричастиями НЕ раздельно.']},
+{c:'Мы поехали, (не)смотря на дождь.',r:'несмотря',s:['Здесь «несмотря на» — предлог, его можно заменить на «вопреки».','Слитно: несмотря на дождь.']},
+{c:'На столе лежала (не)прочитанная книга.',r:'непрочитанная',s:['Полное причастие без зависимых слов.','Слитно: непрочитанная.']},
+{c:'Это (не)прочитанная мною книга.',r:'не прочитанная',s:['У причастия есть зависимое слово «мною».','Раздельно: не прочитанная мною.']},
+{c:'Фильм был вовсе (не)интересный.',r:'не интересный',s:['Перед НЕ стоит «вовсе» — отрицание усилено.','Раздельно: вовсе не интересный.']},
+{c:'Он (не)годовал из-за обиды.',r:'негодовал',s:['Без НЕ слово «годовать» не употребляется.','Слитно: негодовал.']},
+{c:'Мы вышли, (не)зная дороги.',r:'не зная',s:['«Зная» — деепричастие.','Раздельно: не зная.']},
+{c:'Река была (не)далеко, а близко.',r:'не далеко',s:['Противопоставление с союзом «а».','Раздельно: не далеко, а близко.']}],
+['Определи часть речи слова. Глагол и деепричастие — почти всегда раздельно.','Для существительных, прилагательных и наречий: есть синоним без НЕ — слитно; есть «а» или «вовсе/совсем/далеко не» — раздельно. Слово без НЕ не употребляется — слитно.'],
+it=>[it.r,it.r.includes(' ')?'раздельно':'слитно'])]}
+];
+
+/* ---------- дополнения по учебникам ---------- */
+const T=id=>[...GEO,...ALG,...RUS].find(x=>x.id===id);
+const add=(id,rules,gens)=>{const tp=T(id);tp.rules.push(...rules);tp.gen.push(...gens)};
+
+add('chetyrehugolniki',[
+{b:'Правильный многоугольник',p:'Все стороны и все углы равны. Угол находим, деля сумму углов на их количество.',f:'α = (n − 2) · 180° / n'},
+{b:'Осевая и центральная симметрия',p:'У квадрата 4 оси симметрии, у прямоугольника и ромба по 2, у равнобедренной трапеции 1. Центр симметрии есть у любого параллелограмма — это точка пересечения диагоналей.'}],[
+()=>{const n=pick([5,6,8,9,10,12]);return{q:`Найдите угол правильного ${n}-угольника.`,a:(n-2)*180/n,u:'°',h:['Сначала найди сумму углов: (n − 2)·180°.','У правильного многоугольника все углы равны: раздели сумму на число углов.'],s:[`Сумма углов: (${n} − 2)·180° = ${(n-2)*180}°.`,`Один угол: ${(n-2)*180}° : ${n} = ${(n-2)*180/n}°.`]}},
+()=>{const f=pick([['квадрата',4],['прямоугольника, который не является квадратом',2],['ромба, который не является квадратом',2],['равнобедренной трапеции',1],['параллелограмма, который не является ни ромбом, ни прямоугольником',0],['правильного шестиугольника',6],['равностороннего треугольника',3]]);return{q:`Сколько осей симметрии у ${f[0]}?`,a:f[1],u:'',h:['Ось симметрии делит фигуру на две зеркальные половинки: если согнуть по ней, половинки совпадут.','Проверь прямые через середины противоположных сторон и диагонали.'],s:[`Осей симметрии у ${f[0]}: ${f[1]}.`]}}]);
+
+add('pifagor',[],[
+()=>{const right=Math.random()<.5;let[a,b,c]=tri();if(!right)c+=pick([1,-1]);return{q:`Стороны треугольника ${a}, ${b} и ${c}. Является ли он прямоугольным?`,o:['да','нет'],ok:right?'да':'нет',h:['Обратная теорема Пифагора: если квадрат большей стороны равен сумме квадратов двух других, треугольник прямоугольный.'],s:[`${a}² + ${b}² = ${a*a+b*b}, ${c}² = ${c*c}.`,right?'Равны — треугольник прямоугольный.':'Не равны — треугольник не прямоугольный.']}}]);
+
+add('podobie',[
+{b:'Пропорциональные отрезки в прямоугольном треугольнике',p:'Высота из прямого угла — среднее пропорциональное между отрезками гипотенузы. Катет — среднее пропорциональное между гипотенузой и своей проекцией на неё.',f:'h² = a꜀ · b꜀, a² = c · a꜀'}],[
+()=>{const[u,v]=two(1,9);return{q:`Высота прямоугольного треугольника, проведённая к гипотенузе, делит её на отрезки ${u*u} и ${v*v}. Найдите эту высоту.`,a:u*v,u:'',h:['Высота из прямого угла — среднее пропорциональное отрезков гипотенузы.',`h² = ${u*u} · ${v*v}.`],s:[`h² = ${u*u} · ${v*v} = ${u*u*v*v}.`,`h = ${u*v}.`]}},
+()=>{const[a,,c]=pick([[3,4,5],[5,12,13],[8,15,17]]);return{q:`Гипотенуза прямоугольного треугольника ${c*c}, проекция одного из катетов на гипотенузу ${a*a}. Найдите этот катет.`,a:a*c,u:'',h:['Катет — среднее пропорциональное между гипотенузой и своей проекцией.',`катет² = ${c*c} · ${a*a}.`],s:[`катет² = ${c*c} · ${a*a} = ${a*a*c*c}.`,`катет = ${a*c}.`]}}]);
+
+add('okruzhnost',[
+{b:'Прямая и окружность',p:'Сравни расстояние d от центра до прямой с радиусом r: d < r — две общие точки, d = r — одна (прямая касается окружности), d > r — общих точек нет.'}],[
+()=>{const r=ri(3,12),k=pick([-1,0,1]),d=r+k*ri(1,3);return{q:`Радиус окружности ${r} см, расстояние от её центра до прямой ${d} см. Сколько общих точек у прямой и окружности?`,a:k<0?2:k===0?1:0,u:'',h:['Сравни расстояние от центра до прямой с радиусом.','d < r — две точки, d = r — одна, d > r — ни одной.'],s:[`d = ${d}, r = ${r}: ${k<0?'d < r, прямая пересекает окружность в двух точках':k===0?'d = r, прямая касается окружности':'d > r, общих точек нет'}.`]}}]);
+
+add('vpisannaya-opisannaya',[
+{b:'Биссектриса и серединный перпендикуляр',p:'Каждая точка биссектрисы угла равноудалена от его сторон. Каждая точка серединного перпендикуляра к отрезку равноудалена от его концов.'},
+{b:'Замечательные точки треугольника',p:'В любом треугольнике в одной точке пересекаются медианы, в одной — биссектрисы, в одной — серединные перпендикуляры, в одной — высоты или их продолжения.'}],[
+()=>{const m=ri(3,15);return pick([{q:`Точка M лежит на серединном перпендикуляре к отрезку AB, MA = ${m} см. Найдите MB.`,a:m,u:'см',h:['Каждая точка серединного перпендикуляра равноудалена от концов отрезка.'],s:[`MB = MA = ${m} см.`]},{q:`Точка M лежит на биссектрисе угла, расстояние от M до одной стороны угла ${m} см. Найдите расстояние от M до другой стороны.`,a:m,u:'см',h:['Каждая точка биссектрисы угла равноудалена от его сторон.'],s:[`Расстояние такое же: ${m} см.`]}])},
+()=>{const r=ri(2,9);return{q:`Радиус окружности, вписанной в правильный треугольник, равен ${r}. Найдите радиус описанной окружности.`,a:2*r,u:'',h:['В правильном треугольнике центры обеих окружностей совпадают с точкой пересечения медиан.','Медианы делятся 2 : 1 от вершины: R — большая часть, r — меньшая.'],s:['Центр делит медиану в отношении 2 : 1, поэтому R = 2r.',`R = 2 · ${r} = ${2*r}.`]}}]);
+
+add('drobi',[
+{b:'Дробные уравнения',p:'Приравниваем числитель к нулю и обязательно проверяем, что знаменатель не равен нулю. Корень, при котором знаменатель равен нулю, — посторонний.'},
+{b:'Функция y = k/x',p:'Обратная пропорциональность, график — гипербола. Чтобы найти k, подставь координаты точки.',f:'k = x · y'}],[
+()=>{const x=pick([-4,-3,-2,2,3,4,5]),y=ri(1,9)*pick([1,-1]);return{q:`График функции y = k/x проходит через точку (${S(x)}; ${S(y)}). Найдите k.`,a:x*y,u:'',h:['Подставь координаты точки в формулу y = k/x.','k = x · y.'],s:[`${S(y)} = k/${P(x)}, значит k = ${P(x)} · ${P(y)} = ${S(x*y)}.`]}},
+()=>{let r;do{r=ri(-7,7)}while(!r);const n=Math.abs(r);return{q:`Решите уравнение x²/(${lin(1,-r)}) = ${r*r}/(${lin(1,-r)}).`,a:-r,u:'',h:['Знаменатели равны — приравняй числители. Но знаменатель не может быть нулём!',`x² = ${r*r}, x = ±${n}. Проверь, какой корень обращает знаменатель в ноль.`],s:[`x² = ${r*r}, x = ${n} или x = −${n}.`,`При x = ${S(r)} знаменатель ${lin(1,-r)} равен нулю — это посторонний корень.`,`Ответ: x = ${S(-r)}.`]}}]);
+
+add('korni',[
+{b:'Функция y = √x',p:'Определена только при x ≥ 0. График — половина параболы, лежащей на боку.'},
+{b:'Иррациональность в знаменателе',p:'Умножь числитель и знаменатель на корень из знаменателя.',f:'6/√3 = 6√3/3 = 2√3'}],[
+()=>{const k=pick([2,3,5,6,7]),t=ri(2,6);return{q:`Освободитесь от иррациональности в знаменателе: ${k*t}/√${k} = a√${k}. Найдите a.`,a:t,u:'',h:[`Умножь числитель и знаменатель на √${k}.`,`√${k} · √${k} = ${k}.`],s:[`${k*t}/√${k} = ${k*t}√${k}/${k} = ${t}√${k}.`,`a = ${t}.`]}},
+()=>{const n=ri(2,12);return{q:`Точка (x; ${n}) лежит на графике функции y = √x. Найдите x.`,a:n*n,u:'',h:[`√x = ${n}.`,'Возведи обе части в квадрат.'],s:[`√x = ${n}, x = ${n}² = ${n*n}.`]}}]);
+
+add('kvadratnye',[
+{b:'Задачи на составление уравнений',p:'Обозначь неизвестное через x, составь уравнение по условию, реши его и проверь корни по смыслу: длина или количество не могут быть отрицательными.'}],[
+()=>{const n=ri(3,15);return{q:`Произведение двух последовательных натуральных чисел равно ${n*(n+1)}. Найдите меньшее из них.`,a:n,u:'',h:['Обозначь меньшее число x, тогда большее x + 1.',`x(x + 1) = ${n*(n+1)}, то есть x² + x − ${n*(n+1)} = 0.`],s:[`x² + x − ${n*(n+1)} = 0.`,`D = 1 + 4 · ${n*(n+1)} = ${1+4*n*(n+1)} = ${2*n+1}².`,`x = (−1 + ${2*n+1})/2 = ${n}. Второй корень отрицательный — не подходит.`]}},
+()=>{const a=ri(2,12),d=ri(1,6);return{q:`Площадь прямоугольника ${a*(a+d)} см², одна сторона на ${d} см больше другой. Найдите меньшую сторону.`,a,u:'см',h:[`Пусть меньшая сторона x, тогда большая x + ${d}.`,`x(x + ${d}) = ${a*(a+d)}.`],s:[`x² + ${d}x − ${a*(a+d)} = 0.`,`D = ${d*d} + 4 · ${a*(a+d)} = ${(2*a+d)**2} = ${2*a+d}².`,`x = (−${d} + ${2*a+d})/2 = ${a}. Отрицательный корень не подходит.`,`Меньшая сторона ${a} см.`]}}]);
+
+add('neravenstva',[
+{b:'Оценка выражения',p:'Все части двойного неравенства можно умножить на одно положительное число и прибавить к ним одно и то же число.',f:'2 < x < 5 ⇒ 4 < 2x < 10'}],[
+()=>{const p=ri(-3,5),q=p+ri(2,5),k=ri(2,4),m=ri(1,6)*pick([1,-1]);return{q:`Известно, что ${S(p)} < x < ${S(q)}. Найдите наибольшее целое значение выражения ${lin(k,m)}.`,a:k*q+m-1,u:'',h:[`Умножь все части на ${k}, затем ${m>0?'прибавь':'вычти'} ${Math.abs(m)}.`,'Неравенство строгое: правый конец не достигается.'],s:[`${S(k*p)} < ${k}x < ${S(k*q)}.`,`${S(k*p+m)} < ${lin(k,m)} < ${S(k*q+m)}.`,`Наибольшее целое значение: ${S(k*q+m-1)}.`]}}]);
+
+const med=a=>{const b=[...a].sort((x,y)=>x-y),n=b.length;return n%2?b[(n-1)/2]:(b[n/2-1]+b[n/2])/2};
+ALG.push({id:'statistika',name:'Элементы статистики',lead:'Как описать набор чисел одним-двумя числами: среднее, размах, мода и медиана. Это пригодится и в ОГЭ.',
+rules:[
+{b:'Среднее арифметическое',p:'Сумма всех чисел, делённая на их количество.',f:'(x₁ + x₂ + … + xₙ) : n'},
+{b:'Размах',p:'Разность между наибольшим и наименьшим числом ряда.',f:'размах = max − min'},
+{b:'Мода',p:'Число, которое встречается в ряду чаще всего.'},
+{b:'Медиана',p:'Упорядочи ряд по возрастанию. При нечётном количестве чисел медиана — число посередине, при чётном — среднее двух средних чисел.'}],
+fig:()=>`<div class="board"><div>2, <mark>3</mark>, <mark>3</mark>, 5, 7</div><div>среднее = 20 : 5 = 4</div><div>размах = 7 − 2 = 5</div></div><p class="cap">Мода — 3 (встречается дважды), медиана — тоже 3: она стоит ровно посередине упорядоченного ряда.</p>`,
+ex:{q:'Найдите среднее арифметическое и размах ряда 4, 9, 2, 7, 3.',s:['Сумма: 4 + 9 + 2 + 7 + 3 = 25, чисел 5.','Среднее: 25 : 5 = 5.','Размах: 9 − 2 = 7.']},
+gen:[
+()=>{const n=pick([4,5,6]),a=Array.from({length:n},()=>ri(1,20));let s=a.reduce((x,y)=>x+y,0);const fix=(n-s%n)%n;a[n-1]+=fix;s+=fix;return{q:`Найдите среднее арифметическое ряда: ${a.join(', ')}.`,a:s/n,u:'',h:['Сложи все числа.',`Раздели сумму на количество чисел (${n}).`],s:[`Сумма: ${a.join(' + ')} = ${s}.`,`Среднее: ${s} : ${n} = ${s/n}.`]}},
+()=>{const a=Array.from({length:ri(5,7)},()=>ri(1,40));return{q:`Найдите размах ряда: ${a.join(', ')}.`,a:Math.max(...a)-Math.min(...a),u:'',h:['Найди наибольшее и наименьшее число.','Размах = наибольшее − наименьшее.'],s:[`Наибольшее ${Math.max(...a)}, наименьшее ${Math.min(...a)}.`,`Размах: ${Math.max(...a)} − ${Math.min(...a)} = ${Math.max(...a)-Math.min(...a)}.`]}},
+()=>{const vals=shuf(Array.from({length:15},(_,i)=>i+2)).slice(0,4),m=vals[0],a=shuf([m,m,m,...vals.slice(1),vals[1]]);return{q:`Найдите моду ряда: ${a.join(', ')}.`,a:m,u:'',h:['Посчитай, сколько раз встречается каждое число.','Мода — число, которое встречается чаще других.'],s:[`Число ${m} встречается 3 раза, остальные реже.`,`Мода: ${m}.`]}},
+()=>{const n=pick([5,7,6]),a=shuf(Array.from({length:20},(_,i)=>i+1)).slice(0,n),b=[...a].sort((x,y)=>x-y);return{q:`Найдите медиану ряда: ${a.join(', ')}.`,a:med(a),u:'',h:['Сначала упорядочи числа по возрастанию.',n%2?'Чисел нечётное количество: медиана стоит посередине.':'Чисел чётное количество: возьми среднее двух чисел в середине.'],s:[`По возрастанию: ${b.join(', ')}.`,n%2?`Посередине стоит ${med(a)}.`:`Два средних числа ${b[n/2-1]} и ${b[n/2]}, медиана (${b[n/2-1]} + ${b[n/2]}) : 2 = ${fmt(med(a))}.`]}}]});
+
+add('tire',[],[mc(it=>`Определите вид сказуемого: «${it.x}»`,[
+{x:'Ребята читают.',r:'простое глагольное',s:['Сказуемое «читают» — один глагол.','Простое глагольное.']},
+{x:'Я хочу учиться.',r:'составное глагольное',s:['«Хочу учиться»: вспомогательный глагол + инфинитив.','Составное глагольное.']},
+{x:'Брат стал врачом.',r:'составное именное',s:['«Стал» — связка, «врачом» — именная часть (существительное).','Составное именное.']},
+{x:'Вечер был тёплым.',r:'составное именное',s:['«Был» — связка, «тёплым» — именная часть (прилагательное).','Составное именное.']},
+{x:'Дети начали петь.',r:'составное глагольное',s:['«Начали петь»: глагол начала действия + инфинитив.','Составное глагольное.']},
+{x:'Он будет рисовать.',r:'простое глагольное',s:['«Будет рисовать» — будущее время глагола «рисовать» в сложной форме.','Это одна форма глагола, поэтому сказуемое простое глагольное.']},
+{x:'Небо голубое.',r:'составное именное',s:['Связка не выражена, именная часть — прилагательное «голубое».','Составное именное.']},
+{x:'Мы решили задачу.',r:'простое глагольное',s:['Сказуемое «решили» — один глагол.','Простое глагольное.']}],
+['Найди сказуемое: сколько в нём слов и что они значат?','Один глагол (или будущее «буду делать») — простое глагольное; вспомогательный глагол + инфинитив — составное глагольное; связка (быть, стать, являться) + существительное или прилагательное — составное именное.'],
+['простое глагольное','составное глагольное','составное именное'])]);
+
+add('odnosostavnye',[
+{b:'Неполные предложения',p:'В них пропущен член предложения, который понятен из контекста или из предыдущего предложения. На месте пропуска иногда ставят тире.',f:'Я пошёл в кино, а брат — в театр.'}],[
+mc(it=>`Односоставное это предложение или неполное (смотри на последнее предложение): «${it.x}»`,[
+{x:'— Куда ты идёшь? — В школу.',r:'неполное',s:['В ответе пропущены подлежащее и сказуемое (я иду), они понятны из вопроса.','Это неполное предложение.']},
+{x:'Светает.',r:'односоставное',s:['Главный член один, и ничего не пропущено: восстанавливать нечего.','Односоставное (безличное).']},
+{x:'Я пошёл в кино, а брат — в театр.',r:'неполное',s:['Во второй части пропущено сказуемое «пошёл», на месте пропуска тире.','Неполное.']},
+{x:'Люблю читать.',r:'односоставное',s:['Деятель понятен из формы глагола (я), ничего не пропущено.','Односоставное (определённо-личное).']},
+{x:'— Кто это сделал? — Миша.',r:'неполное',s:['В ответе пропущено сказуемое «сделал», оно ясно из вопроса.','Неполное.']},
+{x:'Тишина.',r:'односоставное',s:['Есть только подлежащее, и сказуемое здесь не нужно.','Односоставное (назывное).']}],
+['Попробуй восстановить пропущенное слово из соседнего предложения.','Если слово восстанавливается из контекста — предложение неполное. Если главный член один по самой конструкции — односоставное.'],
+['односоставное','неполное'])]);
+
+add('obosoblenie',[
+{b:'Обособленные приложения',p:'Распространённое приложение после определяемого слова обособляется. Приложение к личному местоимению обособляется всегда.',f:'Мой брат, учитель физики, живёт в Москве.'}],[
+mc(PQ,[
+{r:'Мой брат, учитель физики, живёт в Москве.',w:['Мой брат учитель физики, живёт в Москве.','Мой брат, учитель физики живёт в Москве.'],s:['«Учитель физики» — распространённое приложение после определяемого слова.','Выделяется запятыми с двух сторон.']},
+{r:'Мы, ученики восьмого класса, поехали на экскурсию.',w:['Мы ученики восьмого класса, поехали на экскурсию.','Мы, ученики восьмого класса поехали на экскурсию.'],s:['Приложение относится к личному местоимению «мы».','Такое приложение обособляется всегда.']},
+{r:'Волга, великая русская река, впадает в Каспийское море.',w:['Волга великая русская река, впадает в Каспийское море.','Волга, великая русская река впадает в Каспийское море.'],s:['«Великая русская река» — распространённое приложение после слова «Волга».','Запятые с двух сторон.']}],
+['Найди приложение: существительное, которое по-другому называет предмет.','Распространённое приложение после главного слова и любое приложение к местоимению — обособляем.'])]);
+
+add('vvodnye',[
+{b:'Вставные конструкции',p:'Дополнительные замечания и пояснения внутри предложения. Выделяются скобками или тире.',f:'Мой брат (он старше меня) учится в институте.'}],[
+mc(PQ,[
+{r:'Мой брат (он старше меня на три года) учится в институте.',w:['Мой брат (он старше меня на три года), учится в институте.','Мой брат (он старше меня на три года учится в институте.'],s:['«Он старше меня на три года» — вставная конструкция, попутное замечание.','Она выделяется скобками, запятая после скобки не нужна.']},
+{r:'Летом (это было в июле) мы ездили на море.',w:['Летом (это было в июле), мы ездили на море.','Летом, (это было в июле) мы ездили на море.'],s:['«Это было в июле» — вставное пояснение.','Скобки, без лишних запятых.']}],
+['Вставная конструкция — целое замечание, которое можно убрать без ущерба для предложения.','Её выделяют скобками или тире, а не запятыми.'])]);
+
+const insAfter=(arr,id,tp)=>arr.splice(arr.findIndex(x=>x.id===id)+1,0,tp);
+insAfter(RUS,'tire',{id:'vtorostepennye',name:'Второстепенные члены',lead:'Дополнение, определение, приложение и обстоятельство поясняют главные члены и друг друга. Член предложения определяем по вопросу, а не по части речи.',
+rules:[
+{b:'Дополнение',p:'Обозначает предмет, отвечает на вопросы косвенных падежей: кого? чего? кому? чем? о чём? Подчёркивается пунктиром.',f:'читать (что?) книгу'},
+{b:'Определение',p:'Признак предмета: какой? чей? который? Согласованное (новый дом) и несогласованное (дом у реки, тетрадь брата). Подчёркивается волнистой линией.'},
+{b:'Приложение',p:'Определение, выраженное существительным в том же падеже, что и главное слово. Даёт предмету другое название.',f:'река Волга, город-герой'},
+{b:'Обстоятельство',p:'Отвечает на вопросы где? когда? куда? откуда? как? почему? зачем? Бывает места, времени, образа действия, причины, цели. Подчёркивается точкой с тире.'},
+{b:'Ловушка',p:'«В лесу» — обычно обстоятельство (где?), а «о лесе» — дополнение (о чём?). Задавай вопрос от слова, к которому относится член предложения.'}],
+fig:()=>sn('<span class="o">Старый</span> <span class="p">рыбак</span> <span class="b">утром</span> <span class="s">чинил</span> <span class="d">сеть</span> <span class="b">у берега</span>.<br><span class="p">Река</span> <span class="o">Волга</span> <span class="s">впадает</span> <span class="b">в Каспийское море</span>.','Волнистая — определение и приложение, пунктир — дополнение, точки — обстоятельство (в тетради точка-тире).'),
+ex:{q:'Каким членом предложения является слово «карандашом»: «Он рисовал карандашом»?',s:['Задаём вопрос от сказуемого: рисовал (чем?) карандашом.','Вопрос творительного падежа, слово обозначает предмет — это дополнение.','Вопрос «как?» здесь по смыслу не подходит, поэтому это не обстоятельство.']},
+gen:[mc(it=>`Каким членом предложения является слово, выделенное заглавными буквами: «${it.x}»`,[
+{x:'Мы читали КНИГУ.',r:'дополнение',s:['Читали (что?) книгу — вопрос винительного падежа.','Обозначает предмет — дополнение.']},
+{x:'Мы гуляли В ПАРКЕ.',r:'обстоятельство',s:['Гуляли (где?) в парке.','Обстоятельство места.']},
+{x:'Я думаю О ЛЕТЕ.',r:'дополнение',s:['Думаю (о чём?) о лете — вопрос предложного падежа.','Дополнение.']},
+{x:'На столе лежала ЗЕЛЁНАЯ тетрадь.',r:'определение',s:['Тетрадь (какая?) зелёная.','Определение.']},
+{x:'Тетрадь БРАТА лежит на столе.',r:'определение',s:['Тетрадь (чья?) брата — признак принадлежности.','Несогласованное определение.']},
+{x:'Река ВОЛГА широкая.',r:'приложение',s:['«Волга» — существительное в том же падеже, даёт реке собственное название.','Приложение.']},
+{x:'Город-ГЕРОЙ встречал гостей.',r:'приложение',s:['«Герой» — существительное, характеризует город, пишется через дефис.','Приложение.']},
+{x:'Мы пришли ВЕЧЕРОМ.',r:'обстоятельство',s:['Пришли (когда?) вечером.','Обстоятельство времени.']},
+{x:'Он ответил ГРОМКО.',r:'обстоятельство',s:['Ответил (как?) громко.','Обстоятельство образа действия.']},
+{x:'Мальчик помог БАБУШКЕ.',r:'дополнение',s:['Помог (кому?) бабушке — вопрос дательного падежа.','Дополнение.']},
+{x:'Из-за ДОЖДЯ мы остались дома.',r:'обстоятельство',s:['Остались (почему?) из-за дождя.','Обстоятельство причины.']},
+{x:'Платье В ГОРОШЕК висело в шкафу.',r:'определение',s:['Платье (какое?) в горошек.','Несогласованное определение.']}],
+['Найди слово, к которому относится выделенное, и задай от него вопрос.','Падежный вопрос (кого? чему? о чём?) — дополнение; какой? чей? — определение; другое название предмета существительным — приложение; где? когда? как? почему? — обстоятельство.'],
+['дополнение','определение','приложение','обстоятельство'])]});
+
+insAfter(RUS,'obosoblenie',{id:'utochnyayushchie',name:'Уточняющие члены',lead:'Уточняющий член сужает или поясняет значение другого слова: «где именно? когда именно?». Он выделяется запятыми.',
+rules:[
+{b:'Что уточняют',p:'Чаще всего обстоятельства места и времени: второе обстоятельство конкретизирует первое.',f:'Внизу, под горой, текла река.'},
+{b:'Слова-сигналы',p:'то есть, или (в значении «то есть»), а именно, например, особенно, даже, в том числе, в частности, кроме, помимо, вместо.',f:'Я люблю фрукты, особенно яблоки.'},
+{b:'Проверка',p:'Перед уточняющим членом можно вставить «а именно» или «то есть».'},
+{b:'Запятая после сигнала',p:'После «например», «то есть», «особенно» в начале оборота запятая не ставится.'}],
+fig:()=>sn('<span class="b">Внизу</span><span class="m">,</span> <span class="b">под горой</span><span class="m">,</span> <span class="s">текла</span> <span class="p">река</span>.<br>Я <span class="s">люблю</span> <span class="d">фрукты</span><span class="m">, особенно</span> <span class="d">яблоки</span>.','«Под горой» уточняет «внизу»: где именно? Уточняющий член выделяется запятыми.'),
+ex:{q:'Расставьте знаки: «Внизу под горой текла река».',s:['«Под горой» поясняет «внизу»: можно вставить «а именно» — внизу, а именно под горой.','Это уточняющее обстоятельство места, оно выделяется запятыми.','Внизу, под горой, текла река.']},
+gen:[mc(PQ,[
+{r:'Внизу, под горой, текла река.',w:['Внизу под горой, текла река.','Внизу, под горой текла река.'],s:['«Под горой» уточняет «внизу».','Уточняющий член выделяется запятыми с двух сторон.']},
+{r:'Я люблю фрукты, особенно яблоки.',w:['Я люблю фрукты особенно яблоки.','Я люблю фрукты, особенно, яблоки.'],s:['Оборот со словом «особенно» уточняет «фрукты».','Запятая перед «особенно», после него — нет.']},
+{r:'Все, кроме Пети, пришли вовремя.',w:['Все кроме Пети пришли вовремя.','Все, кроме Пети пришли вовремя.'],s:['Оборот с «кроме» выделяется запятыми.','Запятые с двух сторон.']},
+{r:'Мы встретились вечером, около семи часов.',w:['Мы встретились вечером около семи часов.','Мы встретились, вечером, около семи часов.'],s:['«Около семи часов» уточняет «вечером»: когда именно?','Запятая перед уточняющим членом.']},
+{r:'Он изучает лингвистику, то есть языкознание.',w:['Он изучает лингвистику то есть языкознание.','Он изучает лингвистику, то есть, языкознание.'],s:['«То есть» вводит пояснение.','Запятая перед «то есть», после него не нужна.']},
+{r:'В саду росли деревья, например яблони и груши.',w:['В саду росли деревья например яблони и груши.','В саду росли деревья, например, яблони и груши.'],s:['Оборот со словом «например» поясняет «деревья».','Запятая перед «например», а после него в начале оборота — нет.']}],
+['Найди слово, которое поясняет или сужает другое: где именно? когда именно? что именно?','Перед уточняющим членом можно вставить «а именно». Его выделяют запятыми; после «например», «то есть», «особенно» запятую не ставят.'])]});
+
+insAfter(RUS,'vvodnye',{id:'pryamaya-rech',name:'Прямая и косвенная речь',lead:'Чужую речь передают прямо, слово в слово и в кавычках, или косвенно — своими словами через «что», «чтобы», «ли». Главное в теме — схемы знаков.',
+rules:[
+{b:'Обозначения',p:'А — слова автора, П — прямая речь с большой буквы, п — с маленькой.'},
+{b:'Слова автора впереди',p:'После них двоеточие, прямая речь в кавычках с большой буквы.',f:'А: «П». А: «П?» А: «П!»'},
+{b:'Прямая речь впереди',p:'После неё запятая (или ? !) и тире, слова автора с маленькой буквы.',f:'«П», — а. «П?» — а. «П!» — а.'},
+{b:'Слова автора внутри',p:'Если они разрывают одно предложение — продолжение с маленькой буквы; если первое предложение закончилось — точка и большая буква.',f:'«П, — а, — п». «П, — а. — П».'},
+{b:'Косвенная речь',p:'Придаточное с союзами что, чтобы, ли. Кавычек и двоеточия нет, местоимения меняются.',f:'Он сказал: «Я приду». → Он сказал, что придёт.'},
+{b:'Цитаты',p:'Оформляются как прямая речь или в кавычках внутри предложения. Пропуск слов в цитате обозначают многоточием.'}],
+fig:()=>sn('<span class="g">Мама сказала</span><span class="m">: «</span>Пора домой<span class="m">».</span><br><span class="m">«</span>Пора домой<span class="m">, — </span><span class="g">сказала мама</span><span class="m">.</span><br><span class="m">«</span>Ты готов<span class="m">? — </span><span class="g">спросил брат</span><span class="m">. — </span>Пойдём<span class="m">».</span>','Жёлтым выделены слова автора, оранжевым — знаки. Если слова автора идут после прямой речи, их пишут после тире с маленькой буквы.'),
+ex:{q:'Расставьте знаки: Пора домой сказала мама.',s:['Прямая речь стоит перед словами автора, схема «П», — а.','После повествовательной прямой речи — запятая и тире, слова автора с маленькой буквы.','«Пора домой», — сказала мама.']},
+gen:[mc(PQ,[
+{r:'Мама сказала: «Пора домой».',w:['Мама сказала «Пора домой».','Мама сказала: «пора домой».'],s:['Слова автора перед прямой речью — после них двоеточие.','Прямая речь с большой буквы, точка после кавычек.']},
+{r:'«Пора домой», — сказала мама.',w:['«Пора домой» — сказала мама.','«Пора домой», — Сказала мама.'],s:['Прямая речь перед словами автора: запятая и тире.','Слова автора с маленькой буквы.']},
+{r:'«Ты придёшь?» — спросил брат.',w:['«Ты придёшь?», — спросил брат.','«Ты придёшь», — спросил брат.'],s:['Прямая речь — вопрос, вопросительный знак внутри кавычек.','После него запятая не ставится: «П?» — а.']},
+{r:'Учитель спросил: «Кто дежурный?»',w:['Учитель спросил: «Кто дежурный»?','Учитель спросил «Кто дежурный?»'],s:['Вопросительный знак относится к прямой речи и стоит внутри кавычек.','После слов автора двоеточие.']},
+{r:'«Я думаю, — сказал Петя, — что мы успеем».',w:['«Я думаю, — сказал Петя. — Что мы успеем».','«Я думаю — сказал Петя — что мы успеем».'],s:['Слова автора разрывают одно предложение прямой речи.','Схема «П, — а, — п»: продолжение с маленькой буквы.']},
+{r:'«Скоро зима, — сказала бабушка. — Надо утеплить окна».',w:['«Скоро зима, — сказала бабушка, — надо утеплить окна».','«Скоро зима — сказала бабушка. — Надо утеплить окна».'],s:['Первая часть прямой речи — законченное предложение.','После слов автора точка и тире, дальше с большой буквы: «П, — а. — П».']},
+{r:'Он сказал, что придёт вечером.',w:['Он сказал: что придёт вечером.','Он сказал, «что придёт вечером».'],s:['Это косвенная речь — придаточное с союзом «что».','Кавычки и двоеточие не нужны, только запятая перед «что».']}],
+['Определи, где слова автора и где прямая речь и что стоит первым.','А: «П». / «П», — а. / «П?» — а. / «П, — а, — п». / «П, — а. — П». Косвенная речь — без кавычек, через «что», «чтобы», «ли».'])]});
+
+
+/* ---------- объяснения учителя простым языком ---------- */
+const TALK={
+chetyrehugolniki:[
+{t:'Четырёхугольник — любая фигура с четырьмя сторонами: тетрадь, окно, дверь, экран телефона. Сумма углов у всех одна и та же — 360°. Проверь на прямоугольнике: четыре угла по 90°, 4 · 90 = 360.'},
+{t:'Параллелограмм — это прямоугольник, который «завалили» набок. Противоположные стороны остались параллельными и равными, а углы перестали быть прямыми. Противоположные углы у него равны, а два соседних вместе дают 180°.',f:'∠A + ∠B = 180°'},
+{t:'Если провести в параллелограмме обе диагонали, они разрежут друг друга ровно пополам. Посмотри на чертёж: от точки O до A столько же, сколько до C.'},
+{t:'Дальше «семья» особых параллелограммов. Прямоугольник — с прямыми углами, у него диагонали равны. Ромб — со всеми равными сторонами, его диагонали пересекаются под прямым углом. Квадрат — и то, и другое сразу.'},
+{t:'Трапеция — «неполный» параллелограмм: параллельны только две стороны, их называют основаниями. Если боковые стороны равны, трапеция равнобедренная, как абажур у лампы.'},
+{t:'Сумма углов любого многоугольника: из одной вершины его можно разрезать на треугольники, и их всегда на 2 меньше, чем сторон. А в каждом треугольнике 180°.',f:'(n − 2) · 180°'}],
+ploshchadi:[
+{t:'Площадь — это сколько места занимает фигура, сколько клеточек 1 × 1 в неё помещается. Прямоугольник 3 на 5 вмещает 15 клеток, поэтому его площадь — длина на ширину.',f:'S = a · b'},
+{t:'Параллелограмм — это прямоугольник, у которого отрезали треугольник слева и приставили справа. Место от этого не изменилось! Поэтому площадь — основание на высоту. Высота — не боковая сторона, а перпендикуляр, как отвес.',f:'S = a · h'},
+{t:'Треугольник — ровно половина параллелограмма: два одинаковых треугольника складываются в параллелограмм. Поэтому площадь — половина основания на высоту.',f:'S = ½ · a · h'},
+{t:'Трапеция: найди среднюю ширину — сложи два основания и раздели пополам. Потом умножь на высоту, будто это прямоугольник.',f:'S = (a + b) / 2 · h'},
+{t:'У ромба удобно считать через диагонали: перемножь их и раздели пополам.',f:'S = ½ · d₁ · d₂'}],
+pifagor:[
+{t:'В прямоугольном треугольнике две стороны у прямого угла называются катетами, а самая длинная, напротив прямого угла, — гипотенузой.'},
+{t:'Теорема Пифагора говорит: если на каждой стороне построить квадрат, то большой квадрат на гипотенузе по площади равен двум маленьким вместе. Подвигай ползунки на чертеже и проверь сам.',f:'c² = a² + b²'},
+{t:'Как пользоваться: знаешь два катета — сложи их квадраты и извлеки корень. Знаешь гипотенузу и катет — вычти квадраты и извлеки корень.',f:'c = √(a² + b²), a = √(c² − b²)'},
+{t:'Работает и наоборот: если квадрат большей стороны равен сумме квадратов двух других, угол точно прямой. Так строители проверяют углы верёвкой с узлами через 3, 4 и 5 шагов.'},
+{t:'Запомни «удобные» тройки, с ними всё считается без корней: 3, 4, 5; 6, 8, 10; 5, 12, 13; 8, 15, 17.'}],
+podobie:[
+{t:'Подобные треугольники — один и тот же треугольник в разном масштабе, как фотография и её увеличенная копия. Форма одна, размер разный.'},
+{t:'Во сколько раз одна сторона больше «своей» стороны в другом треугольнике, во столько же раз больше и все остальные. Это число называют коэффициентом подобия k.',f:'k = A₁B₁ / AB'},
+{t:'Чтобы доказать подобие, чаще всего хватает двух равных углов. Если совпали два угла, третий совпадёт сам: сумма-то всегда 180°.'},
+{t:'Подвох с площадью: увеличь стороны в 2 раза — площадь вырастет в 4 раза, ведь растут и длина, и ширина. Поэтому площади относятся как k в квадрате. Подвигай ползунок на чертеже.',f:'S₁ / S = k²'},
+{t:'Где искать подобие в задаче: если внутри треугольника провели прямую, параллельную стороне, она отрезает маленький треугольник, подобный большому.'},
+{t:'Ещё одно полезное следствие. В прямоугольном треугольнике высота из прямого угла делит гипотенузу на два отрезка, и квадрат высоты равен их произведению.',f:'h² = a꜀ · b꜀'}],
+'srednyaya-liniya':[
+{t:'Средняя линия треугольника соединяет середины двух его сторон. Она всегда параллельна третьей стороне и ровно в два раза короче её.',f:'MN = AC / 2'},
+{t:'Представь стремянку: перекладина посередине вдвое короче, чем расстояние между ножками на полу.'},
+{t:'У трапеции средняя линия соединяет середины боковых сторон. Её длина — среднее двух оснований: сложи их и раздели пополам.',f:'m = (a + b) / 2'},
+{t:'Медианы треугольника — отрезки из вершины в середину противоположной стороны — пересекаются в одной точке. Она делит каждую медиану на три равные части: две части от вершины и одна до стороны.',f:'2 : 1 от вершины'}],
+trigonometriya:[
+{t:'Синус, косинус и тангенс — это просто отношения сторон прямоугольного треугольника. Они зависят только от угла, а не от того, большой треугольник или маленький.'},
+{t:'Синус угла — противолежащий катет делить на гипотенузу. «Противолежащий» — тот, что лежит напротив угла и не касается его.',f:'sin A = противолежащий / гипотенуза'},
+{t:'Косинус — прилежащий катет делить на гипотенузу. «Прилежащий» — тот катет, который касается угла.',f:'cos A = прилежащий / гипотенуза'},
+{t:'Тангенс — противолежащий катет делить на прилежащий, гипотенуза тут не участвует. Тангенс похож на крутизну горки: чем круче подъём, тем он больше.',f:'tg A = противолежащий / прилежащий'},
+{t:'Самое полезное: катет напротив угла 30° равен половине гипотенузы. Значения для 30°, 45° и 60° стоит выучить, вот они:',tab:true}],
+okruzhnost:[
+{t:'Касательная — прямая, которая лишь «чиркает» по окружности в одной точке, как колесо касается дороги. Радиус в эту точку всегда перпендикулярен касательной.'},
+{t:'Центральный угол — вершина в центре круга, как у кусочка пиццы. Он равен дуге, на которую опирается.',f:'∠AOB = ◡AB'},
+{t:'Вписанный угол — вершина на самой окружности. Он всегда вдвое меньше центрального угла на ту же дугу. Подвигай точку C на чертеже: где бы она ни была на верхней дуге, угол не меняется.',f:'∠ACB = ½ ◡AB'},
+{t:'Отсюда важный вывод: угол, опирающийся на диаметр, всегда прямой. Диаметр стягивает дугу 180°, а половина от неё — 90°.'},
+{t:'Прямая и окружность: если расстояние от центра до прямой больше радиуса — они не встречаются, равно радиусу — касаются, меньше — прямая пересекает окружность в двух точках.'}],
+'vpisannaya-opisannaya':[
+{t:'Описанная окружность проходит через все вершины треугольника, как обруч вокруг него. Вписанная сидит внутри и касается всех сторон, как монетка в треугольной рамке.'},
+{t:'Центр вписанной окружности — там, где встречаются биссектрисы углов: каждая точка биссектрисы одинаково далеко от сторон угла.'},
+{t:'Центр описанной окружности — там, где встречаются серединные перпендикуляры к сторонам: каждая их точка одинаково далеко от концов стороны.'},
+{t:'Для прямоугольного треугольника всё просто: центр описанной окружности — середина гипотенузы, радиус равен половине гипотенузы. Радиус вписанной находим по формуле.',f:'R = c / 2, r = (a + b − c) / 2'},
+{t:'Четырёхугольник можно вписать в окружность, если противоположные углы в сумме дают 180°. А вписать окружность в четырёхугольник можно, если суммы противоположных сторон равны.',f:'∠A + ∠C = 180°, AB + CD = BC + AD'}],
+drobi:[
+{t:'Рациональная дробь — обычная дробь, только с буквами, например (x + 3)/(x − 5). Работаем с ней по тем же правилам, что и с числовыми дробями.'},
+{t:'Главное правило: на ноль делить нельзя. Поэтому дробь теряет смысл, когда знаменатель равен нулю. В дроби (x + 3)/(x − 5) нельзя брать x = 5.',f:'знаменатель ≠ 0'},
+{t:'Сокращать можно только множители, а не слагаемые. Сначала разложи числитель и знаменатель на множители, потом вычёркивай одинаковые. Чаще всего помогает разность квадратов.',f:'a² − b² = (a − b)(a + b)'},
+{t:'Складываем дроби, как числа: приводим к общему знаменателю и складываем числители. Сам знаменатель не складывается!',f:'a/c + b/c = (a + b)/c'},
+{t:'Функция y = k/x — обратная пропорциональность: чем больше x, тем меньше y. Как скорость и время на одной и той же дороге. Её график — гипербола из двух веточек.'}],
+korni:[
+{t:'Квадратный корень — действие, обратное возведению в квадрат. √49 — это вопрос «какое число в квадрате даёт 49?». Ответ: 7.',f:'√49 = 7, так как 7² = 49'},
+{t:'Корень всегда неотрицательный. А из отрицательного числа корень не извлекают: никакое число в квадрате не даёт минус.'},
+{t:'Корни можно перемножать под одним корнем: √2 · √8 = √16 = 4. И наоборот, корень из произведения можно разбить на два корня.',f:'√(ab) = √a · √b'},
+{t:'Чтобы упростить корень, ищи внутри число-помощник, которое само является квадратом: 4, 9, 16, 25, 36… Например, 72 = 36 · 2, значит √72 = 6√2.',f:'√72 = √(36 · 2) = 6√2'},
+{t:'Если корень оказался в знаменателе, от него избавляются: умножают числитель и знаменатель на этот корень.',f:'6/√3 = 6√3/3 = 2√3'}],
+kvadratnye:[
+{t:'Квадратное уравнение — уравнение, где есть x в квадрате. Его записывают так: ax² + bx + c = 0, где a, b и c — просто числа.',f:'ax² + bx + c = 0'},
+{t:'Сначала считаем дискриминант — это «разведчик», он подсказывает, сколько будет корней. Больше нуля — два корня, ноль — один, меньше нуля — корней нет.',f:'D = b² − 4ac'},
+{t:'Потом подставляем всё в формулу корней: с плюсом получаем один корень, с минусом — другой. Подвигай ползунки на чертеже: корни — это места, где парабола пересекает ось.',f:'x = (−b ± √D) / 2a'},
+{t:'Короткий путь — теорема Виета, когда перед x² стоит 1. Сумма корней равна второму числу с противоположным знаком, а произведение — последнему числу. Корни часто можно просто угадать.',f:'x₁ + x₂ = −p, x₁ · x₂ = q'},
+{t:'Если какого-то слагаемого нет, решать ещё проще. x² − 9 = 0 даёт x = 3 и x = −3. А x² − 5x = 0 решаем, вынося x за скобку: x(x − 5) = 0, корни 0 и 5.'}],
+neravenstva:[
+{t:'Неравенство решается почти как уравнение: переносим слагаемые, приводим подобные, делим. Только ответ — не одно число, а целый промежуток чисел.'},
+{t:'Одна ловушка: если делишь или умножаешь на отрицательное число, знак неравенства переворачивается. Пример: −2x > 6, делим на −2, получаем x < −3.',f:'−2x > 6 ⇔ x < −3'},
+{t:'Ответ рисуем на числовой прямой. Строгий знак (больше или меньше) — точка пустая, само число не подходит. Нестрогий (больше или равно) — точка закрашена.',f:'x > 3 → (3; +∞)'},
+{t:'Система неравенств — решаем каждое по отдельности и берём общий кусок, где выполняются оба.'}],
+stepeni:[
+{t:'Степень показывает, сколько раз число умножили само на себя: 2³ = 2 · 2 · 2 = 8.'},
+{t:'Минус в показателе означает «переверни в дробь»: 2⁻³ = 1/2³ = 1/8. А любое число, кроме нуля, в нулевой степени равно 1.',f:'a⁻ⁿ = 1/aⁿ, a⁰ = 1'},
+{t:'При умножении степеней с одинаковым основанием показатели складываются, при делении — вычитаются.',f:'aᵐ · aⁿ = aᵐ⁺ⁿ, aᵐ : aⁿ = aᵐ⁻ⁿ'},
+{t:'Стандартный вид — удобная запись очень больших и очень маленьких чисел: число от 1 до 10, умноженное на 10 в нужной степени. 32 000 = 3,2 · 10⁴, а 0,00045 = 4,5 · 10⁻⁴.',f:'a · 10ⁿ, 1 ≤ a < 10'}],
+statistika:[
+{t:'Статистика помогает описать много чисел парой характеристик. Возьмём оценки за неделю: 5, 4, 4, 3, 5.'},
+{t:'Среднее арифметическое — сложи всё и раздели на количество. Для оценок: 21 : 5 = 4,2.',f:'сумма : количество'},
+{t:'Размах — насколько далеко друг от друга самое большое и самое маленькое значение: 5 − 3 = 2.',f:'max − min'},
+{t:'Мода — значение, которое встречается чаще всего, самое «модное». Медиана — число посередине, если выстроить ряд по порядку: 3, 4, 4, 5, 5 — медиана 4.'}],
+slovosochetanie:[
+{t:'Словосочетание — два слова, связанные по смыслу и грамматически: одно главное, другое от него зависит. Например, «читать книгу»: читать (что?) книгу.'},
+{t:'Подлежащее со сказуемым — не словосочетание, это основа предложения. Слово с предлогом и пары вроде «мама и папа» — тоже нет.'},
+{t:'Вид связи определяем простым опытом: меняем главное слово и смотрим, что стало с зависимым.'},
+{t:'Согласование — зависимое меняется вместе с главным, подстраивается под него.',f:'новый дом → нового дома'},
+{t:'Управление — главное слово «командует» падежом, и зависимое остаётся в нём, что бы ни случилось.',f:'читать книгу → читал книгу'},
+{t:'Примыкание — зависимое слово вообще не меняется, просто примыкает по смыслу. Это наречия, неопределённая форма глагола и деепричастия.',f:'быстро бежать, хочу спать'}],
+tire:[
+{t:'В каждом предложении есть «скелет» — подлежащее и сказуемое. Подлежащее — о ком или о чём говорится, сказуемое — что о нём сообщается.'},
+{t:'Сказуемое бывает простым (читает), составным глагольным (хочу читать) и составным именным (был врачом, стал сильным).'},
+{t:'Тире ставим там, где по смыслу пропущено «это» или «является»: Москва — столица. Чаще всего так бывает, когда с обеих сторон существительные, числа или неопределённая форма глагола.',f:'Москва — столица.'},
+{t:'Тире не нужно, если подлежащее — местоимение (Он врач), если есть «не» (Москва не деревня) или слова «как», «будто», «словно» (Небо как море).',f:'Он врач.'}],
+vtorostepennye:[
+{t:'Второстепенные члены «одевают скелет» предложения, добавляют подробности. Их четыре, и узнаём мы их по вопросу.'},
+{t:'Дополнение — предмет, на который направлено действие: кого? что? кому? чем? о чём? Подчёркиваем пунктиром.',f:'читать (что?) книгу'},
+{t:'Определение — признак предмета: какой? чей? Подчёркиваем волной. Если признак — другое название предмета (река Волга), это приложение.',f:'река (какая?) Волга'},
+{t:'Обстоятельство — обстановка действия: где? когда? как? почему? зачем? Подчёркиваем точкой с тире.'},
+{t:'Главный секрет: вопрос задаём от того слова, к которому относится член предложения, а не по части речи. «В лесу» бывает обстоятельством (где?), а «о лесе» — дополнением (о чём?).'}],
+odnosostavnye:[
+{t:'Обычно в предложении есть и подлежащее, и сказуемое. Но бывают предложения с одним главным членом — их называют односоставными.'},
+{t:'Если сказуемое стоит в форме «я» или «ты» и деятель понятен — это определённо-личное: «Люблю грозу».'},
+{t:'Если деятель неизвестен или не важен, а глагол во множественном числе — неопределённо-личное: «В дверь постучали».'},
+{t:'Если деятеля нет и подставить его нельзя — безличное: «Светает», «Мне холодно». А если есть только название предмета или явления — назывное: «Ночь. Улица. Фонарь.»'},
+{t:'Не путай с неполными предложениями: в них слово просто пропущено, и его можно вернуть из соседнего предложения. «— Куда идёшь? — В школу» — пропущено «я иду».'}],
+odnorodnye:[
+{t:'Однородные члены — как братья: отвечают на один вопрос и относятся к одному слову. «Купил хлеб, молоко и сыр»: купил что? — хлеб, молоко, сыр.'},
+{t:'Если между ними нет союзов — ставим запятые. Перед одним «и» запятая не нужна.',f:'хлеб, молоко и сыр'},
+{t:'Если «и» повторяется (и… и…) или стоит «ни… ни…», запятая ставится перед каждым союзом, кроме первого. Перед «а» и «но» запятая всегда.',f:'и зиму, и лето; тёплый, но пасмурный'},
+{t:'Обобщающее слово собирает всех братьев вместе. Если оно стоит впереди — ставим двоеточие, если после — тире.',f:'цветы: розы, астры / розы, астры — всё'}],
+obosoblenie:[
+{t:'Обособить — значит выделить голосом и запятыми, как пояснение «в скобках». Чаще всего так выделяют причастные и деепричастные обороты.'},
+{t:'Причастный оборот выделяем запятыми, только если он стоит после главного слова. Если перед ним — запятые не нужны.',f:'Дорога, ведущая к дому, … / Ведущая к дому дорога …'},
+{t:'Деепричастный оборот выделяем всегда, где бы он ни стоял. Исключение — устойчивые выражения вроде «работать не покладая рук».',f:'Закончив работу, мы пошли домой.'},
+{t:'Если пояснение относится к местоимению (я, мы, он), его выделяем всегда: «Уставшие, мы сели отдохнуть».'},
+{t:'Приложение тоже выделяют, если оно стоит после слова и пояснено другими словами: «Мой брат, учитель физики, живёт в Москве».'}],
+utochnyayushchie:[
+{t:'Уточняющий член отвечает на вопрос «а именно?». «Внизу, под горой, текла река» — внизу, а именно под горой.'},
+{t:'Такой член выделяем запятыми с двух сторон, как пояснение.',f:'Внизу, под горой, текла река.'},
+{t:'Подсказки — слова «то есть», «например», «особенно», «даже», «кроме», «в том числе». После них в начале оборота запятую не ставим.',f:'фрукты, особенно яблоки'}],
+vvodnye:[
+{t:'Обращение — это тот, к кому ты говоришь: «Мама, посмотри!». Оно выделяется запятыми и не является членом предложения.',f:'Посмотри, мама, на небо!'},
+{t:'Вводные слова показывают твоё отношение к сказанному: «конечно» — уверен, «наверное» — сомневаюсь, «к счастью» — радуюсь, «во-первых» — порядок мыслей. Их тоже выделяем запятыми.',f:'К счастью, дождь закончился.'},
+{t:'Проверка простая: убери слово. Если смысл предложения не пострадал — слово вводное.'},
+{t:'Осторожно: «вдруг», «даже», «вряд ли», «почти», «будто» никогда не бывают вводными, запятые с ними не нужны.'},
+{t:'Вставные конструкции — целые замечания по ходу дела. Их берут в скобки: «Мой брат (он старше меня) учится в институте».'}],
+'pryamaya-rech':[
+{t:'Прямая речь — чужие слова, переданные точно, как они были сказаны, в кавычках. Слова автора объясняют, кто это сказал.'},
+{t:'Если сначала идут слова автора — после них двоеточие, потом кавычки и прямая речь с большой буквы.',f:'Мама сказала: «Пора домой».'},
+{t:'Если сначала прямая речь — после неё запятая и тире, а слова автора с маленькой буквы. Вместо запятой может стоять вопрос или восклицание.',f:'«Пора домой», — сказала мама.'},
+{t:'Если слова автора посередине, смотри, закончилась ли первая фраза. Не закончилась — продолжение с маленькой буквы; закончилась — после слов автора точка, дальше с большой.',f:'«П, — а, — п». «П, — а. — П».'},
+{t:'Косвенная речь — пересказ своими словами без кавычек, через «что», «чтобы», «ли».',f:'Он сказал, что придёт.'}],
+'n-nn':[
+{t:'Сначала реши: слово образовано от существительного (кожа → кожаный) или от глагола (жарить → жареный)?'},
+{t:'От существительного: суффиксы -ан-, -ян-, -ин- пишутся с одной Н (кожаный, гусиный), кроме трёх слов: стеклянный, оловянный, деревянный. Суффиксы -онн- и -енн- — с двумя (соломенный).',f:'кожаный, но деревянный'},
+{t:'Если корень сам кончается на Н, а дальше идёт суффикс -н-, получается НН: туман + н = туманный.'},
+{t:'От глагола: две Н, если есть приставка, зависимое слово, суффикс -ова- или -ева-, или глагол совершенного вида. Иначе одна Н.',f:'жареная картошка — жаренная на масле'},
+{t:'В кратких причастиях всегда одна Н: книга прочитана.'}],
+ne:[
+{t:'Первое правило: если без «не» слово не употребляется, пишем слитно: ненавидеть, небрежный.'},
+{t:'С глаголами и деепричастиями «не» почти всегда пишется раздельно.',f:'не был, не зная'},
+{t:'С существительными, прилагательными и наречиями попробуй подобрать синоним без «не». Получилось (неправда = ложь) — пишем слитно. Есть противопоставление с «а» — раздельно.',f:'неправда — не правда, а ложь'},
+{t:'Слова «вовсе», «совсем», «далеко» перед «не» усиливают отрицание, тогда пишем раздельно: вовсе не интересный.'},
+{t:'С причастиями: без зависимых слов — слитно (непрочитанная книга), с зависимыми — раздельно (не прочитанная мною книга).'}]
+};
+
+const SUBJECTS=[
+{id:'geo',name:'Геометрия',book:'учебник Атанасяна',topics:GEO},
+{id:'alg',name:'Алгебра',book:'учебник Макарычева',topics:ALG},
+{id:'rus',name:'Русский язык',book:'учебник Бархударова, Крючкова, Максимова и др.',topics:RUS}];
+SUBJECTS.forEach(s=>s.topics.forEach(x=>x.subj=s));
+const ALL=SUBJECTS.flatMap(s=>s.topics);
+
+const $=id=>document.getElementById(id);
+let cur=GEO[0],task=null,hintN=0,store={};
+try{store=JSON.parse(localStorage.getItem('geo8')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('geo8',JSON.stringify(store))}catch(e){}};
+
+function renderNav(){
+  $('subj').innerHTML=SUBJECTS.map(s=>`<button type="button" data-s="${s.id}" aria-current="${s===cur.subj}">${s.name}</button>`).join('');
+  $('topics').innerHTML=cur.subj.topics.map(x=>`<button type="button" data-id="${x.id}" aria-current="${x===cur}">${x.name}${store[x.id]?`<small>${store[x.id]} ✓</small>`:''}</button>`).join('');
+}
+
+const tab=`<table class="tt"><tr><th></th><th>30°</th><th>45°</th><th>60°</th></tr><tr><td>sin</td><td>1/2</td><td>√2/2</td><td>√3/2</td></tr><tr><td>cos</td><td>√3/2</td><td>√2/2</td><td>1/2</td></tr><tr><td>tg</td><td>√3/3</td><td>1</td><td>√3</td></tr></table>`;
+
+function renderTopic(){
+  $('theory').innerHTML=`<div class="head"><h2>${cur.name}</h2><button class="btn" type="button" id="relesson">Урок со Светланой</button></div><p class="lead">${cur.lead}</p><ul class="rules">${cur.rules.map(r=>`<li><b>${r.b}</b>${r.p}${r.f?`<br><span class="f">${r.f}</span>`:''}${r.tab?tab:''}</li>`).join('')}</ul>`;
+  const f=$('figure');
+  if(typeof cur.fig==='function')f.innerHTML=cur.fig();
+  else DEMOS[cur.fig](f);
+  const ex=cur.ex;let n=1;
+  $('example').innerHTML=`<h3>Разбор задачи</h3><p class="q">${ex.q}</p><ol class="steps" id="exs"></ol><div class="row" style="margin-top:14px"><button class="btn main" type="button" id="exn">Следующий шаг</button><button class="btn" type="button" id="exa">Показать всё</button></div>`;
+  const show=()=>{$('exs').innerHTML=ex.s.slice(0,n).map(s=>`<li>${s}</li>`).join('');$('exn').disabled=n>=ex.s.length};
+  $('exn').onclick=()=>{n++;show()};$('exa').onclick=()=>{n=ex.s.length;show()};
+  show();
+  exam=null;setMode();
+  newTask();
+  $('relesson').onclick=startLesson;
+  store['lesson-'+cur.id]?showContent():startLesson();
+}
+
+let exam=null;
+function newTask(){
+  const top=$('mix').checked?pick(cur.subj.topics):cur;
+  task=pick(top.gen)();task.topic=top;
+  showTask();
+}
+function showTask(){
+  hintN=0;
+  $('tq').textContent=(exam||$('mix').checked?task.topic.name+'. ':'')+task.q;
+  $('unit').textContent=task.u||'';
+  const ch=!!task.o,tx=!!task.w;
+  $('tf').hidden=ch;$('fnote').hidden=ch||tx;$('opts').hidden=!ch;
+  $('opts').innerHTML=ch?task.o.map((o,i)=>`<button class="btn" type="button" data-i="${i}">${esc(o)}</button>`).join(''):'';
+  const an=$('ans');an.value='';an.disabled=false;$('bcheck').disabled=false;
+  an.inputMode=tx?'text':'decimal';an.placeholder=tx?'Впиши ответ':'Ответ';an.style.width=tx?'240px':'';
+  $('fb').textContent='';$('fb').className='fb';
+  $('th').innerHTML='';$('ts').hidden=true;$('ts').innerHTML='';
+  $('bh').disabled=false;$('bx').hidden=true;
+  $('ttitle').textContent=exam?'Контрольная':'Тренажёр';
+  $('score').textContent=exam?`задание ${exam.i+1} из 10`:`решено по теме: ${store[cur.id]||0}`;
+  showBest();
+}
+
+function parse(s){
+  s=s.replace(/см²|см2|см|°|градус\S*|\s/gi,'').replace(',','.').replace(/[−–]/g,'-');
+  const m=s.match(/^(-?\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)$/);
+  if(m)return +m[1]/+m[2];
+  return s===''?NaN:Number(s);
+}
+const norm=s=>s.toLowerCase().replace(/ё/g,'е').replace(/[.,!?«»"():;]/g,' ').replace(/\s+/g,' ').trim();
+const ansText=t=>t.o||t.w?'«'+t.ok+'»':(t.at?t.at+(Number.isInteger(t.a*100)?' = '+fmt(t.a):''):fmt(t.a))+(t.u?(t.u==='°'?'°':' '+t.u):'');
+
+$('tf').addEventListener('submit',e=>{
+  e.preventDefault();
+  const raw=$('ans').value,fb=$('fb');
+  if(task.w){
+    const v=norm(raw);
+    if(!v){fb.className='fb no';fb.textContent='Впиши ответ.';return}
+    answer(task.w.map(norm).includes(v),raw);return;
+  }
+  const v=parse(raw);
+  if(isNaN(v)){fb.className='fb no';fb.textContent='Введи число, например 12, 4,5 или 3/5.';return}
+  const tol=Number.isInteger(task.a)?1e-6:Math.min(0.01,Math.abs(task.a)*0.02);
+  answer(Math.abs(v-task.a)<=tol,raw);
+});
+function count(){if(!task.done){task.done=1;store[task.topic.id]=(store[task.topic.id]||0)+1;save();renderNav()}}
+function answer(ok,given){
+  if(!exam){ok?win():miss();return}
+  if(task.locked)return;task.locked=1;
+  exam.res.push({t:task,ok,given});
+  if(ok)count();
+  const fb=$('fb');fb.className='fb '+(ok?'ok':'no');fb.textContent=ok?'Верно!':`Неверно. Правильный ответ: ${ansText(task)}.`;
+  $('ans').disabled=true;$('bcheck').disabled=true;
+  for(const b of $('opts').children){b.disabled=true;if(task.o[b.dataset.i]===task.ok)b.classList.add('right')}
+  $('bx').textContent=exam.i<9?'Следующее задание':'Узнать оценку';$('bx').hidden=false;$('bx').focus();
+}
+function win(){
+  const fb=$('fb');fb.className='fb ok';fb.textContent=`Верно! Ответ: ${ansText(task)}.`;
+  count();$('score').textContent=`решено по теме: ${store[cur.id]||0}`;
+}
+function miss(){
+  const fb=$('fb');fb.className='fb no';fb.textContent=hintN<task.h.length?'Пока не так. Возьми подсказку и попробуй ещё раз.':'Пока не так. Посмотри решение по шагам.';
+}
+$('opts').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b||b.disabled||task.done||task.locked)return;
+  const ok=task.o[b.dataset.i]===task.ok;
+  if(exam){if(!ok)b.classList.add('wrong');answer(ok,task.o[b.dataset.i]);return}
+  if(ok){b.classList.add('right');win()}else{b.classList.add('wrong');b.disabled=true;miss()}
+});
+$('bh').onclick=()=>{if(hintN<task.h.length){const li=document.createElement('li');li.textContent=task.h[hintN++];$('th').append(li)}$('bh').disabled=hintN>=task.h.length};
+$('bs').onclick=()=>{$('ts').innerHTML=task.s.map(s=>`<li>${s}</li>`).join('')+`<li><b>Ответ: ${ansText(task)}</b></li>`;$('ts').hidden=false};
+$('bn').onclick=newTask;
+
+
+/* ---- урок с учителем ---- */
+let tts=null,LS=[],li=0,quiz=null,qTry=0,altCtl=null;
+const VOICE={voice:'airy',language:'ru'};
+const plain=h=>{const d=document.createElement('div');d.innerHTML=h;return d.textContent};
+const speakify=x=>x.replace(/²/g,' в квадрате').replace(/³/g,' в кубе').replace(/√/g,' корень из ').replace(/∠/g,'угол ').replace(/◡/g,'дуга ').replace(/°/g,' градусов').replace(/∥/g,' параллельно ').replace(/∼/g,' подобен ').replace(/⇔/g,', то есть ').replace(/±/g,' плюс-минус ').replace(/≠/g,' не равно ').replace(/≤/g,' меньше или равно ').replace(/≥/g,' больше или равно ').replace(/ < /g,' меньше ').replace(/ > /g,' больше ').replace(/ = /g,' равно ').replace(/ \+ /g,' плюс ').replace(/·/g,' умножить на ').replace(/−/g,' минус ').replace(/→/g,', ').replace(/…|\.\./g,' пропуск ').replace(/\s+/g,' ');
+function say(text){if(!tts)return;tts.speak(speakify(text),VOICE).catch(e=>{if(e&&e.code==='not_granted'){tts=null;$('lsay').hidden=true;$('lvoice').hidden=true}})}
+function lessonSteps(tp){
+  const out=[{t:`Привет! Я Светлана. Сегодня разберём тему «${tp.name}». Объясню по-простому, по шагам. Жми «Понятно, дальше», когда разберёшься, а если что-то неясно — «Объясни по-другому».`}];
+  (TALK[tp.id]||tp.rules.map(r=>({t:`«${r.b}». ${r.p}`,f:r.f,tab:r.tab}))).forEach(x=>out.push(x));
+  out.push({t:`Теперь решим задачу вместе. ${tp.ex.q}`});
+  tp.ex.s.forEach((x,i)=>out.push({t:`Шаг ${i+1}. ${x}`}));
+  out.push({quiz:true,t:'Твоя очередь! Реши задачу сам, а я проверю.'});
+  return out;
+}
+function startLesson(){
+  exam=null;
+  LS=lessonSteps(cur);li=0;
+  $('lesson').hidden=false;$('theory').hidden=true;$('work').hidden=true;
+  drawStep();
+  if(document.activeElement&&document.activeElement.id==='relesson')$('lesson').scrollIntoView({behavior:'smooth'});
+}
+function showContent(){
+  if(tts)tts.stop();
+  $('lesson').hidden=true;$('theory').hidden=false;$('work').hidden=false;
+}
+function endLesson(){store['lesson-'+cur.id]=1;save();showContent();$('theory').scrollIntoView({behavior:'smooth'})}
+function drawStep(){
+  if(altCtl){altCtl.abort();altCtl=null}
+  const st=LS[li];
+  $('lstep').textContent=`учитель · шаг ${li+1} из ${LS.length}`;
+  $('lbar').style.width=((li+1)/LS.length*100)+'%';
+  $('lb').innerHTML=st.t+(st.f?`<br><span class="f">${st.f}</span>`:'')+(st.tab?tab:'');
+  $('lextra').innerHTML='';
+  $('lprev').disabled=li===0;
+  $('lnext').hidden=!!st.quiz;
+  $('lalt').hidden=!sample||!!st.quiz;
+  if(st.quiz)drawQuiz();
+  if($('lauto').checked)say(plain(st.t)+(st.f?'. Запомни: '+plain(st.f):''));
+}
+function drawQuiz(){
+  quiz=pick(cur.gen)();qTry=0;
+  const x=$('lextra');
+  x.innerHTML=`<div class="bubble alt"><p class="q">${esc(quiz.q)}</p>${quiz.o?`<div class="opts" id="qo">${quiz.o.map((o,i)=>`<button class="btn" type="button" data-i="${i}">${esc(o)}</button>`).join('')}</div>`:`<form class="row" id="qf"><input type="text" id="qa" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Ответ" placeholder="${quiz.w?'Впиши ответ':'Ответ'}" ${quiz.w?'':'inputmode="decimal"'}><span>${quiz.u||''}</span><button class="btn main" type="submit">Проверить</button></form>`}<p class="fb" id="qfb"></p><div id="qend"></div></div>`;
+  if(quiz.o)$('qo').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled||quiz.fin)return;const ok=quiz.o[b.dataset.i]===quiz.ok;b.classList.add(ok?'right':'wrong');if(!ok)b.disabled=true;quizAnswer(ok)};
+  else $('qf').onsubmit=e=>{e.preventDefault();const r=check(quiz,$('qa').value);if(r===null){$('qfb').className='fb no';$('qfb').textContent='Впиши ответ.';return}quizAnswer(r)};
+}
+function check(t,raw){
+  if(t.w){const v=norm(raw);return v?t.w.map(norm).includes(v):null}
+  const v=parse(raw);if(isNaN(v))return null;
+  const tol=Number.isInteger(t.a)?1e-6:Math.min(0.01,Math.abs(t.a)*0.02);
+  return Math.abs(v-t.a)<=tol;
+}
+function quizAnswer(ok){
+  const fb=$('qfb');
+  if(ok){
+    quiz.fin=1;fb.className='fb ok';fb.textContent='Отлично, всё верно! Тему ты понял. Теперь закрепим в тренажёре.';
+    say('Отлично, всё верно! Тему ты понял. Теперь закрепим в тренажёре.');
+    $('qend').innerHTML='<button class="btn main" type="button" id="qgo">К теории и тренажёру</button>';$('qgo').onclick=endLesson;$('qgo').focus();
+    return;
+  }
+  qTry++;fb.className='fb no';
+  if(qTry===1){const m='Почти! Подсказка: '+quiz.h[0];fb.textContent=m;say(m)}
+  else{
+    quiz.fin=1;fb.textContent='Ничего страшного, давай посмотрим решение.';say('Ничего страшного, давай посмотрим решение.');
+    $('qend').innerHTML=`<ol class="steps">${quiz.s.map(x=>`<li>${x}</li>`).join('')}<li><b>Ответ: ${ansText(quiz)}</b></li></ol><div class="row" style="margin-top:12px"><button class="btn main" type="button" id="qgo">К теории и тренажёру</button><button class="btn" type="button" id="qmore">Ещё задачу</button></div>`;
+    $('qgo').onclick=endLesson;$('qmore').onclick=drawQuiz;
+  }
+}
+$('lnext').onclick=()=>{if(li<LS.length-1){li++;drawStep()}};
+$('lprev').onclick=()=>{if(li>0){li--;drawStep()}};
+$('lskip').onclick=endLesson;
+$('lsay').onclick=()=>{const st=LS[li];say(plain(st.t)+(st.f?'. Запомни: '+plain(st.f):''))};
+$('lauto').onchange=()=>{try{localStorage.setItem('geo8-voice',$('lauto').checked?'1':'')}catch(e){}if($('lauto').checked)$('lsay').click();else if(tts)tts.stop()};
+$('lalt').onclick=async()=>{
+  if(!sample||altCtl)return;
+  const st=LS[li],box=document.createElement('div');box.className='bubble alt';box.textContent='Сейчас объясню по-другому…';
+  $('lextra').replaceChildren(box);
+  altCtl=new AbortController();
+  try{
+    const r=await sample(`Ты Светлана, добрый учитель 8 класса, предмет ${cur.subj.name}, тема «${cur.name}». Ученик не понял этот фрагмент твоего объяснения: «${plain(st.t)}${st.f?' Формула: '+plain(st.f):''}». Объясни его по-другому и проще, с примером из жизни, 3–5 предложений, обращайся на «ты». Само правило не меняй и новых фактов не добавляй. Пиши простым текстом без markdown, формулы в строку.`,{signal:altCtl.signal,onText:({text})=>{box.textContent=text}});
+    box.textContent=r.text;if($('lauto').checked)say(r.text);
+  }catch(e){if(e&&e.name!=='AbortError')box.textContent=e&&e.code==='rate_limited'?'Давай чуть позже, я немного устала. Попробуй через минуту.':'Не получилось объяснить по-другому, попробуй ещё раз.'}
+  altCtl=null;
+};
+
+/* ---- контрольная ---- */
+const ekey=()=>'exam-'+cur.subj.id;
+function showBest(){const r=store[ekey()];$('ebest').textContent=r?`лучший результат: ${r.best} из 10, последний: ${r.last} из 10`:`по всем темам: ${cur.subj.name.toLowerCase()}, без подсказок`}
+function setMode(){const e=!!exam;$('tools').hidden=e;$('mixl').hidden=e;$('ebox').hidden=e;$('bstop').hidden=!e;$('tmain').hidden=false;$('tres').hidden=true}
+function startExam(){
+  const order=shuf(cur.subj.topics),list=[];
+  for(let i=0;i<10;i++){const tp=order[i%order.length];const x=pick(tp.gen)();x.topic=tp;list.push(x)}
+  exam={list:shuf(list),i:0,res:[],subj:cur.subj};
+  setMode();task=exam.list[0];showTask();
+  $('trainer').scrollIntoView({block:'start',behavior:'smooth'});
+}
+function stopExam(){exam=null;setMode();newTask()}
+$('be').onclick=startExam;
+$('bstop').onclick=stopExam;
+$('bx').onclick=()=>{exam.i++;if(exam.i>=10)finish();else{task=exam.list[exam.i];showTask();($('tf').hidden?$('opts').firstElementChild:$('ans')).focus()}};
+function finish(){
+  const res=exam.res,n=res.filter(r=>r.ok).length,g=n>=9?5:n>=7?4:n>=5?3:2;
+  const col={5:'var(--ok)',4:'var(--blue)',3:'#d98a00',2:'var(--acc)'}[g];
+  const prev=store[ekey()]||{best:0};store[ekey()]={best:Math.max(prev.best,n),last:n};save();
+  const weak=[...new Set(res.filter(r=>!r.ok).map(r=>r.t.topic))];
+  const say={5:'Отлично! Материал освоен.',4:'Хорошо. Разбери ошибки ниже и попробуй ещё раз на пятёрку.',3:'Есть пробелы. Посмотри решения ошибок и потренируйся по этим темам.',2:'Стоит вернуться к теории и разборам, а потом пройти контрольную снова.'}[g];
+  const box=$('tres');box.style.setProperty('--g',col);
+  box.innerHTML=`<div class="meta"><h3 style="margin:0">Контрольная: ${exam.subj.name.toLowerCase()}</h3><span>${new Date().toLocaleDateString('ru-RU')}</span></div>
+  <div class="grade"><b>${g}</b><span>${n} из 10 верно</span></div><p style="margin:0">${say}</p>
+  ${weak.length?`<p class="note">Повторить темы:</p><div class="row">${weak.map(tp=>`<button class="btn" type="button" data-go="${tp.id}">${tp.name}</button>`).join('')}</div>`:''}
+  <ol class="review">${res.map((r,i)=>`<li style="--g:${r.ok?'var(--ok)':'var(--acc)'}"><span class="tag">${i+1}. ${r.ok?'верно':'ошибка'}</span>${esc(r.t.q)}<small>Твой ответ: ${esc(r.given)}${r.ok?'':' · правильный: '+esc(ansText(r.t))}</small>${r.ok?'':`<details><summary>Как решать</summary><ol class="steps">${r.t.s.map(x=>`<li>${x}</li>`).join('')}</ol></details>`}</li>`).join('')}</ol>
+  <div class="row"><button class="btn main" type="button" id="ragain">Пройти ещё раз</button><button class="btn" type="button" id="rback">К тренажёру</button></div>
+  <p class="note">Оценка: 9–10 верно — 5, 7–8 — 4, 5–6 — 3, меньше 5 — 2.</p>`;
+  exam=null;$('tmain').hidden=true;box.hidden=false;
+  $('ragain').onclick=startExam;
+  $('rback').onclick=()=>{setMode();newTask()};
+  box.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{open(b.dataset.go);$('theory').scrollIntoView({behavior:'smooth'})});
+  renderNav();
+}
+$('mix').onchange=newTask;
+
+function go(id){
+  const s=SUBJECTS.find(x=>x.id===id);
+  cur=s?s.topics[0]:ALL.find(x=>x.id===id)||GEO[0];
+  renderNav();renderTopic();
+}
+const open=id=>{if(cur.id!==id)go(id);history.replaceState(null,'','#'+cur.id)};
+$('topics').addEventListener('click',e=>{const b=e.target.closest('button');if(b)open(b.dataset.id)});
+$('subj').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.dataset.s!==cur.subj.id)open(SUBJECTS.find(s=>s.id===b.dataset.s).topics[0].id)});
+addEventListener('hashchange',()=>{const id=location.hash.slice(1);if(id&&id!==cur.id)go(id)});
+
+/* ---- интерактивные чертежи ---- */
+const DEMOS={
+parab(f){
+  f.innerHTML=`<svg id="qv" viewBox="0 0 320 260"></svg><div class="ctl"><label>b <input type="range" id="qb" min="-6" max="6" value="-5"><output id="obb"></output></label><label>c <input type="range" id="qc" min="-9" max="9" value="6"><output id="occ"></output></label></div><p class="calc" id="qcalc"></p><p class="cap">Корни уравнения — точки, где парабола y = x² + bx + c пересекает ось x. Если D < 0, парабола до оси не достаёт.</p>`;
+  const X=x=>160+x*20,Y=y=>130-y*13;
+  const draw=()=>{
+    const b=+$('qb').value,c=+$('qc').value,D=b*b-4*c;
+    $('obb').textContent=S(b);$('occ').textContent=S(c);
+    let g='',pts=[];
+    for(let i=-8;i<=8;i++)g+=`<path d="M${X(i)} 0 V260" stroke="var(--line)"/>`;
+    for(let x=-8;x<=8.001;x+=.1)pts.push(`${X(x).toFixed(1)},${Y(x*x+b*x+c).toFixed(1)}`);
+    let r='';
+    if(D>=0){const q=Math.sqrt(D);[(-b-q)/2,(-b+q)/2].forEach(x=>{r+=`<circle cx="${X(x)}" cy="${Y(0)}" r="6" fill="var(--acc)"/>`})}
+    $('qv').innerHTML=g+`<path d="M0 ${Y(0)} H320 M${X(0)} 0 V260" stroke="currentColor" stroke-width="1.5"/><polyline points="${pts.join(' ')}" fill="none" stroke="var(--blue)" stroke-width="3"/>${r}${t(306,Y(0)-8,'x')}${t(X(0)+8,14,'y')}`;
+    const root=x=>fmt(x).replace('-','−');
+    $('qcalc').innerHTML=`${poly(1,b,c)} = 0: D = ${S(D)}, `+(D>0?`два корня: <em>${root((-b-Math.sqrt(D))/2)}</em> и <em>${root((-b+Math.sqrt(D))/2)}</em>`:D===0?`один корень <em>${root(-b/2)}</em>`:'<em>корней нет</em>');
+  };
+  $('qb').oninput=draw;$('qc').oninput=draw;draw();
+},
+pyth(f){
+  f.innerHTML=`<svg id="pv"></svg><div class="ctl"><label>катет a <input type="range" id="ra" min="1" max="12" value="3"><output id="oa"></output></label><label>катет b <input type="range" id="rb" min="1" max="12" value="4"><output id="ob"></output></label></div><p class="calc" id="pc"></p><p class="cap">Двигай ползунки: площадь оранжевого квадрата всегда равна сумме двух синих.</p>`;
+  const draw=()=>{
+    const a=+$('ra').value,b=+$('rb').value,c2=a*a+b*b,c=Math.sqrt(c2);
+    $('oa').textContent=a;$('ob').textContent=b;
+    const P=(x,y)=>`${x},${-y}`,pad=Math.max(a,b)*.12+.6,fs=(a+b)*.07+.3;
+    const vb=[-b-pad,-(a+b)-pad,a+2*b+2*pad,2*a+b+2*pad];
+    $('pv').setAttribute('viewBox',vb.join(' '));
+    const sq=(pts,col,op)=>`<polygon points="${pts.map(p=>P(...p)).join(' ')}" fill="${col}" fill-opacity="${op}" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/>`;
+    const lab=(x,y,s)=>`<text x="${x}" y="${-y}" text-anchor="middle" dominant-baseline="middle" style="font-size:${fs}px">${s}</text>`;
+    $('pv').innerHTML=
+      sq([[0,0],[a,0],[a,-a],[0,-a]],'var(--blue)',.18)+
+      sq([[0,0],[0,b],[-b,b],[-b,0]],'var(--blue)',.18)+
+      sq([[a,0],[0,b],[b,a+b],[a+b,a]],'var(--acc)',.22)+
+      `<polygon points="${P(0,0)} ${P(a,0)} ${P(0,b)}" fill="var(--mark)" stroke="currentColor" stroke-width="3" vector-effect="non-scaling-stroke"/>`+
+      lab(a/2,-a/2,`a² = ${a*a}`)+lab(-b/2,b/2,`b² = ${b*b}`)+lab((a+b)/2,(a+b)/2,`c² = ${c2}`);
+    $('pc').innerHTML=`${a}² + ${b}² = ${a*a} + ${b*b} = ${c2}, значит c = √${c2}${Number.isInteger(c)?' = <em>'+c+'</em>':' ≈ <em>'+fmt(c)+'</em>'}`;
+  };
+  $('ra').oninput=draw;$('rb').oninput=draw;draw();
+},
+sim(f){
+  f.innerHTML=`<svg id="sv" viewBox="-0.5 -9.6 18.5 10.4"></svg><div class="ctl"><label>коэффициент k <input type="range" id="rk" min="0.5" max="2.5" step="0.5" value="2"><output id="ok"></output></label></div><p class="calc" id="sc"></p><p class="cap">Стороны растут в k раз, периметр тоже в k раз, а площадь в k² раз.</p>`;
+  const draw=()=>{
+    const k=+$('rk').value,T=[[0,0],[4,0],[1,3]],ox=5.5;
+    const pts=(s,dx)=>T.map(([x,y])=>`${x*s+dx},${-y*s}`).join(' ');
+    $('ok').textContent=fmt(k);
+    $('sv').innerHTML=`<polygon points="${pts(1,0)}" fill="var(--blue)" fill-opacity=".18" stroke="currentColor" stroke-width="2.5" vector-effect="non-scaling-stroke"/><polygon points="${pts(k,ox)}" fill="var(--acc)" fill-opacity=".2" stroke="currentColor" stroke-width="2.5" vector-effect="non-scaling-stroke"/><text x="1.2" y="0.7" style="font-size:.6px">ABC</text><text x="${ox+1.2}" y="0.7" style="font-size:.6px">A₁B₁C₁</text>`;
+    $('sc').innerHTML=`P₁ : P = <em>${fmt(k)}</em>, &nbsp; S₁ : S = ${fmt(k)}² = <em>${fmt(k*k)}</em>`;
+  };
+  $('rk').oninput=draw;draw();
+},
+circ(f){
+  f.innerHTML=`<svg id="cv" viewBox="-130 -130 260 260" style="cursor:grab"></svg><p class="calc" id="cc"></p><p class="cap">Тяни оранжевую точку C по окружности.</p>`;
+  const sv=$('cv'),R=100,pt=d=>[R*Math.cos(d*Math.PI/180),-R*Math.sin(d*Math.PI/180)];
+  const Aa=200,Ba=340,[ax,ay]=pt(Aa),[bx,by]=pt(Ba);let cd=100;
+  const ang=(p,q,r)=>{const u=[q[0]-p[0],q[1]-p[1]],v=[r[0]-p[0],r[1]-p[1]];return Math.acos((u[0]*v[0]+u[1]*v[1])/Math.hypot(...u)/Math.hypot(...v))*180/Math.PI};
+  const draw=()=>{
+    const C=pt(cd),c=ang(C,[ax,ay],[bx,by]),onMinor=cd>Aa&&cd<Ba;
+    sv.innerHTML=`<circle r="${R}" stroke="currentColor" stroke-width="2.5" fill="none"/><path d="M${ax} ${ay} A${R} ${R} 0 0 0 ${bx} ${by}" stroke="var(--blue)" stroke-width="6" fill="none"/><path d="M${ax} ${ay} L0 0 L${bx} ${by}" ${D}/><path d="M${ax} ${ay} L${C[0]} ${C[1]} L${bx} ${by}" stroke="var(--acc)" stroke-width="3" fill="none"/><circle r="3.5" fill="currentColor"/><circle cx="${C[0]}" cy="${C[1]}" r="11" fill="var(--acc)" fill-opacity=".25"/><circle cx="${C[0]}" cy="${C[1]}" r="6" fill="var(--acc)"/>${t(ax-18,ay+16,'A')}${t(bx+6,by+16,'B')}${t(6,-6,'O')}${t(C[0]*1.16-5,C[1]*1.16+5,'C')}`;
+    $('cc').innerHTML=onMinor?`C перешла на синюю дугу, теперь угол опирается на другую дугу 220°: ∠ACB = <em>${Math.round(c)}°</em> = 220° / 2`:`Центральный ∠AOB = 140°, вписанный ∠ACB = <em>${Math.round(c)}°</em> — ровно половина`;
+  };
+  const move=e=>{const p=sv.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const q=p.matrixTransform(sv.getScreenCTM().inverse());let d=Math.atan2(-q.y,q.x)*180/Math.PI;if(d<0)d+=360;cd=d;draw()};
+  let drag=false;
+  sv.addEventListener('pointerdown',e=>{drag=true;sv.setPointerCapture(e.pointerId);move(e)});
+  sv.addEventListener('pointermove',e=>{if(drag)move(e)});
+  sv.addEventListener('pointerup',()=>{drag=false});
+  draw();
+}};
+
+/* ---- чат с репетитором ---- */
+let sample=null,hist=[],busy=false,img=null;
+const SYS=()=>`Тебя зовут Светлана, ты добрый и терпеливый учитель-репетитор для ученика 8 класса. Предмет сейчас: ${cur.subj.name} (${cur.subj.book}); если ученик спросит про другой школьный предмет 8 класса, тоже помоги. Отвечай по-русски, коротко и очень простым языком, как живой учитель на занятии: 3–8 предложений, если не просят подробнее. Каждый термин объясняй своими словами, используй сравнения из жизни подростка (игры, спорт, еда, телефон). Объясняй через простые примеры и рисунки словами («представь треугольник…»). Если ученик просит решить задачу, не выдавай ответ сразу: веди наводящими вопросами и подсказками по одному шагу, а полное решение давай, только если он прямо попросит или застрял после 2–3 попыток. Если он присылает своё решение, найди ошибку и объясни её, а за верное хвали конкретно. Пиши простым текстом без markdown, без звёздочек и решёток; формулы в строку: a² + b² = c², √, °, ∠, ∥. Если вопрос не про учёбу, мягко верни к уроку. В русском языке объясняй правило и приводи 1–2 примера.
+Сейчас ученик изучает тему «${cur.name}».
+Задание в тренажёре на экране: «${task.q}»${task.o?' Варианты: '+task.o.join(' | '):''}. Правильный ответ: ${ansText(task)} — не называй его, пока ученик не решит сам или прямо не попросит решение.${exam?' Сейчас идёт контрольная: ответ и решение этого задания не подсказывай ни при каких просьбах, только объясняй правило в общем виде.':''}`;
+
+function bubble(role,text,url){
+  const d=document.createElement('div');d.className='msg '+role;
+  if(url){const im=document.createElement('img');im.src=url;im.alt='Фото задачи';d.append(im)}
+  const s=document.createElement('span');s.textContent=text;d.append(s);
+  $('log').append(d);$('log').scrollTop=$('log').scrollHeight;return s;
+}
+async function ask(text){
+  if(busy||!sample||(!text.trim()&&!img))return;
+  busy=true;$('send').disabled=true;
+  const shot=img;img=null;$('imgname').textContent='';$('img').value='';
+  const q=text.trim()||'Помоги решить задачу с фото.';
+  bubble('u',q,shot?URL.createObjectURL(shot):null);
+  hist.push({role:'user',content:q+(shot?'\n(К сообщению приложено фото задачи.)':'')});
+  const msgs=hist.map((m,i)=>i===0?{role:'user',content:SYS()+'\n\nСообщение ученика: '+m.content}:m);
+  if(hist.length>1)msgs[msgs.length-1]={role:'user',content:`(Предмет: ${cur.subj.name}. Тема: ${cur.name}. Задание тренажёра: ${task.q}${task.o?' Варианты: '+task.o.join(' | '):''}; ответ ${ansText(task)}, не называй без просьбы.)\n`+q+(shot?'\n(К сообщению приложено фото задачи.)':'')};
+  const out=bubble('a','Думаю…');
+  try{
+    const opts={cache:false,onText:({text})=>{out.textContent=text;$('log').scrollTop=$('log').scrollHeight}};
+    if(shot)opts.images=[shot];
+    const r=await sample(msgs,opts);
+    out.textContent=r.text;hist.push({role:'assistant',content:r.text});
+  }catch(e){
+    hist.pop();
+    out.textContent=e&&e.code==='rate_limited'?'Репетитор устал от вопросов, попробуй через минуту.':e&&e.code==='not_granted'?'Нет доступа к репетитору: разреши его в окне Claude и попробуй снова.':'Не получилось ответить, попробуй ещё раз.';
+  }
+  busy=false;$('send').disabled=false;
+}
+$('cf').addEventListener('submit',e=>{e.preventDefault();const v=$('say').value;$('say').value='';ask(v)});
+$('say').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('cf').requestSubmit()}});
+document.querySelector('.chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.p)ask(b.dataset.p);else{$('say').value=b.dataset.f;$('say').focus()}});
+$('img').addEventListener('change',e=>{img=e.target.files[0]||null;$('imgname').textContent=img?'Фото прикреплено: '+img.name:''});
+
+go(location.hash.slice(1));
+if(!location.hash)history.replaceState(null,'','#'+cur.id);
+
+(async()=>{
+  try{sample=window.claude&&await window.claude.use('sample')}catch(e){sample=null}
+  if(!sample){$('chatnote').textContent='Чат с репетитором работает, когда страница открыта в Claude. Тренажёр и разборы работают и без него.';return}
+  $('chatnote').textContent='Задай вопрос по теме, попроси объяснить задачу из тренажёра или пришли фото задачи из учебника. Светлана не даст готовый ответ сразу, а поможет дойти до него.';
+  $('chatbox').hidden=false;
+  if(!$('lesson').hidden&&!LS[li].quiz)$('lalt').hidden=false;
+  try{const l=await sample.limits();if(l&&l.images)$('photo').hidden=false}catch(e){}
+})();
+const phoneVoice=()=>{
+  if(!('speechSynthesis' in window)||!window.SpeechSynthesisUtterance)return null;
+  const pickV=()=>{const vs=speechSynthesis.getVoices().filter(v=>/^ru/i.test(v.lang));return vs.find(v=>/milena|милена|светлана|svetlana|alena|алёна|female|google/i.test(v.name))||vs[0]||null};
+  return{speak:(text)=>new Promise((res,rej)=>{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='ru-RU';u.rate=0.95;const v=pickV();if(v)u.voice=v;u.onend=()=>res();u.onerror=e=>rej({code:e.error==='not-allowed'?'busy':e.error});speechSynthesis.speak(u)}),stop:()=>speechSynthesis.cancel()};
+};
+(async()=>{
+  try{tts=window.claude&&await window.claude.use('tts')}catch(e){tts=null}
+  if(!tts)tts=phoneVoice();
+  if(!tts)return;
+  $('lsay').hidden=false;$('lvoice').hidden=false;
+  try{$('lauto').checked=localStorage.getItem('geo8-voice')==='1'}catch(e){}
+})();
+}
+</script>
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
+</body>
+</html>
